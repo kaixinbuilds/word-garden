@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>识字小花园 · Reading Garden</title>
+<title>Word Garden · 字词花园</title>
 <meta name="claude:search" content="A parent-led reading check for a young child, in Chinese and English, with a garden scrapbook theme (butterflies, flowers, a bee, bird, squirrel and bunny, one rainbow per screen), and a 楷体 font. One tap starts a round with saved settings; the parent swipes right if the child reads the plain word card aloud. Chinese uses graded character and word cards; English uses the Dolch sight-word lists. Every answer is dated, with progress logs, spaced review, sounds that play even on silent, and a page of peer-reviewed research with DOI links.">
 <script>
 /* ================================================================
@@ -951,12 +951,12 @@ html:lang(en) #home #startMain {
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="识字小花园">
+<meta name="apple-mobile-web-app-title" content="字词花园">
 <style>
 #nameBox{position:fixed;inset:0;z-index:999;background:rgba(60,50,40,.45);display:none;align-items:center;justify-content:center;padding:18px}
 #nameBox.on{display:flex}
 #nameBox .sheet{background:#fffaf2;border-radius:22px;padding:22px 20px;max-width:380px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.2);font-family:var(--kai)}
-#nameBox h2{margin:0 0 6px;font-size:24px;color:var(--accent)}
+#nameBox .sub2{margin:-2px 0 10px;font-size:14px;color:#6b6b6b}#nameBox h2{margin:0 0 6px;font-size:24px;color:var(--accent)}
 #nameBox p{margin:0 0 14px;font-size:15px;color:#6b6b6b;line-height:1.5}
 #nameBox label{display:block;font-weight:700;margin:10px 0 4px;font-size:16px}
 #nameBox input{width:100%;box-sizing:border-box;font:inherit;font-size:20px;padding:10px 12px;border:2px solid #d9cfbf;border-radius:12px;background:#fff}
@@ -2311,7 +2311,8 @@ hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
 }
 </script>
 <div id="nameBox"><div class="sheet">
-  <h2>识字小花园 · Reading Garden</h2>
+  <h2>Word Garden · 字词花园</h2>
+  <p class="sub2">亲子中英识字识词 · Chinese &amp; English reading, together</p>
   <p class="priv">🔒 所有资料和记录只存在这部手机或平板上，不会上传，也没有人看得到。<br>Everything you enter, and every answer, stays on this phone or tablet. Nothing is uploaded or collected.</p>
   <label for="nmZh">孩子的中文名 · Chinese name</label><input id="nmZh" maxlength="12" autocomplete="off">
   <label for="nmEn">English name</label><input id="nmEn" maxlength="20" autocomplete="off">
