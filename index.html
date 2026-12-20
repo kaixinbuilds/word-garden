@@ -2224,7 +2224,7 @@ const FRIENDS = [['bunny','小兔子','a bunny'],['squirrel','小松鼠','a squi
 function finish(){
   clearLive();
   const f = FRIENDS[Math.random()*FRIENDS.length|0];
-  $('friend').src = `assets/${f[0]}.svg`;
+  $('friend').src = `assets/pics/${f[0]}.webp`;
   $('friendL').textContent = L(`${f[1]}来给你加油啦！`, `${f[2][0].toUpperCase() + f[2].slice(1)} came to cheer you on!`);
   logSession();
   const okL = S.log.filter(l => l.ok), noL = S.log.filter(l => !l.ok).map(l => l.c);
