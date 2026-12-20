@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150">
+  <g fill="none" stroke-linecap="round" stroke-width="13">
+    <path d="M30 128 A90 90 0 0 1 210 128" stroke="#F4857E"/>
+    <path d="M43 128 A77 77 0 0 1 197 128" stroke="#F8B66B"/>
+    <path d="M56 128 A64 64 0 0 1 184 128" stroke="#F7DD6B"/>
+    <path d="M69 128 A51 51 0 0 1 171 128" stroke="#93D18C"/>
+    <path d="M82 128 A38 38 0 0 1 158 128" stroke="#7FC1EA"/>
+    <path d="M95 128 A25 25 0 0 1 145 128" stroke="#B49AE6"/>
+  </g>
+  <g fill="#fff" stroke="#9FB3C2" stroke-width="3">
+    <path d="M8 132 q0 -18 18 -16 q4 -16 22 -12 q14 -8 22 8 q16 2 12 20 z"/>
+    <path d="M158 132 q0 -18 18 -16 q4 -16 22 -12 q14 -8 22 8 q16 2 12 20 z"/>
+  </g>
+  <g fill="#F4A6B4" opacity=".8"><circle cx="34" cy="124" r="4"/><circle cx="58" cy="124" r="4"/><circle cx="184" cy="124" r="4"/><circle cx="208" cy="124" r="4"/></g>
+  <g fill="#233747"><circle cx="40" cy="120" r="2.4"/><circle cx="52" cy="120" r="2.4"/><circle cx="190" cy="120" r="2.4"/><circle cx="202" cy="120" r="2.4"/></g>
+  <path d="M42 127 q4 4 8 0 M192 127 q4 4 8 0" stroke="#233747" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>

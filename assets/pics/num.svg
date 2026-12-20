@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+<g stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#edcf93" stroke="#a27a48" d="M43 19l10-6h32l-10 6Z"/><path fill="#d4ae71" stroke="#a27a48" d="M75 19l10-6v33l-10 6Z"/><rect x="43" y="19" width="32" height="33" rx="3" fill="#edcf93" stroke="#a27a48"/><path transform="translate(43 19)" fill="none" stroke="#a27a48" stroke-width="4" d="M12 13l6-5v18M12 26h12"/><path fill="#a8bf93" stroke="#667b57" d="M20 64l10-6h32l-10 6Z"/><path fill="#8ba577" stroke="#667b57" d="M52 64l10-6v33l-10 6Z"/><rect x="20" y="64" width="32" height="33" rx="3" fill="#a8bf93" stroke="#667b57"/><path transform="translate(20 64)" fill="none" stroke="#667b57" stroke-width="4" d="M9 12q3-7 10-3t-3 11l-7 6h16"/><path fill="#b0c9d5" stroke="#637f91" d="M63 64l10-6h32l-10 6Z"/><path fill="#8daabf" stroke="#637f91" d="M95 64l10-6v33l-10 6Z"/><rect x="63" y="64" width="32" height="33" rx="3" fill="#b0c9d5" stroke="#637f91"/><path transform="translate(63 64)" fill="none" stroke="#637f91" stroke-width="4" d="M10 10q15-7 14 4-1 4-8 4 10-1 8 6-3 6-15 1"/>
+</g>
+</svg>

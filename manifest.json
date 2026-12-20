@@ -1,0 +1,1 @@
+{"name": "识字小花园 · Reading Garden", "short_name": "识字小花园", "start_url": "./", "display": "standalone", "background_color": "#fbf6ec", "theme_color": "#4e8f86", "icons": [{"src": "assets/icon-180.png", "sizes": "180x180", "type": "image/png"}, {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png"}]}

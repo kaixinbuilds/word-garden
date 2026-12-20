@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+<g stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round">
+<!-- Parallel opening edges: (46,11) and (-24,16). -->
+<path fill="#bc9056" stroke="#7f5e34" d="M16 48 62 59 62 103 16 92Z"/>
+<path fill="#a67b47" stroke="#71512e" d="M62 59 86 43 86 87 62 103Z"/>
+<path fill="#806239" stroke="#584227" d="M40 32 86 43 62 59 16 48Z"/>
+<path fill="#d2ae72" stroke="#8e7246" d="M40 32 52 15 98 26 86 43Z"/>
+<path fill="#c8a167" stroke="#866a40" d="M16 48 2 38 26 22 40 32Z"/>
+<path fill="#cda66b" stroke="#896c42" d="M86 43 110 53 86 69 62 59Z"/>
+<path fill="#dbb77d" stroke="#93774a" d="M16 48 62 59 66 77 20 66Z"/>
+<path fill="#a97d46" stroke="#76572f" d="M35 70 45 72.4 45 99 35 96.6Z"/>
+</g>
+</svg>
