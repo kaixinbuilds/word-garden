@@ -419,6 +419,9 @@ details.panel li{margin:6px 0}
 /* choosing themes: its own screen, one tap from home */
 .topicBtn{display:flex;align-items:center;gap:10px;width:100%;margin:10px 0 0;padding:10px 14px;min-height:54px;border:2px solid var(--accent);border-radius:14px;background:#fffdf7;color:var(--ink);font:inherit;font-size:18px;text-align:left}
 .topicBtn b{color:var(--accent);flex:none}.topicBtn span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.topicBtn i{font-style:normal;font-size:24px;line-height:1;color:var(--accent)}
+.quickTh{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -14px 8px;padding:2px 14px 4px}.quickTh::-webkit-scrollbar{display:none}
+.quickTh button{flex:none;border:2px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:17px;padding:6px 13px;min-height:44px;white-space:nowrap}
+.quickTh button[aria-pressed=true]{border-color:var(--accent);background:#e3f1f1;color:var(--accent);font-weight:700}
 .pkBar{display:flex;align-items:center;gap:8px;margin:10px 0 0}.pkBar h2{flex:1;margin:0}.pkBar .btn:disabled{opacity:.45}
 #pkHint{margin:6px 0 14px}#pickScr{padding-bottom:calc(120px + env(safe-area-inset-bottom))}#pickScr #byPick{margin:4px 0 10px}#pickScr .dock .btn{width:100%}
 /* sticky start dock */
@@ -1059,6 +1062,7 @@ html:lang(en) #home #startMain {
     <div class="seg" id="size"><button data-n="5">5 张</button><button data-n="10">10 张</button><button data-n="15" class="on">15 张</button><button data-n="20">20 张</button></div>
     <div class="seg pool"><button data-p="zi" class="on">认字</button><button data-p="ci">认词</button></div>
     <button type="button" class="topicBtn" id="topicBtn"><b id="topicK">选主题</b><span id="topicV"></span><i aria-hidden="true">›</i></button>
+    <div class="quickTh" id="quickTh"></div>
     <p class="plan" id="plan"></p>
     <p class="note" id="modeNote"></p>
     <form class="coach" id="coachForm" autocomplete="off"><input id="coachIn" enterkeyhint="go" placeholder="想练什么？例如：今天复习动物"><button id="coachGo" aria-label="照这样设置">✨</button></form>
@@ -1710,7 +1714,10 @@ function renderHome(){
   $('gradeLbl').textContent = '主题里放：' + (upto === 0 ? '学前的字' : upto === 7 ? '全部的字（学前＋小一到小六）'
     : !cum ? `${gN(upto)}课本的字（MOE 识读字）` : upto === 1 ? '学前的字＋小一课本的字' : `学前的字＋小一到${gN(upto)}课本的字`);
   const nOn = byTheme() ? tickedTh().length : picked(), nAll = byTheme() ? themeList().length : pickDecks().filter(d => P(d).length).length;
-  $('pkTitle').textContent = $('topicK').textContent = L('选主题','Themes');
+  { const q = $('quickTh'), x = q.scrollLeft, some = byTheme() && tickedTh().length;   // one tap picks a theme, right on the home page
+    q.innerHTML = `<button data-q="" aria-pressed="${byTheme() && !some}">${L('全部','All')}</button>` + themeList().map(t => `<button data-q="${t.id}" aria-pressed="${!!(some && thSel.has(t.id))}">${t.i} ${esc(L(t.zh, t.en))}</button>`).join('');
+    q.scrollLeft = x; }
+  $('pkTitle').textContent = L('选主题','Themes'); $('topicK').textContent = L('主题','Themes');
   $('lvH').textContent = byTheme() ? L('主题','Themes') : L('清单','Lists');
   $('pkAll').disabled = nOn >= nAll; $('pkNone').disabled = !nOn;
   $('pkHint').textContent = nOn ? L(`选了 ${nOn} 个，可以多选`, `${nOn} picked. Pick as many as you like.`)
@@ -1821,6 +1828,10 @@ $('cumBtn').onclick = () => { cum = !cum; prefs.cum = cum; savePrefs(); sfx('tap
 $('pkAll').onclick = () => { if (byTheme()){ thSel = new Set(themeList().map(t => t.id)); saveTh(); } else { pickDecks().filter(d => P(d).length).forEach(d => selected.add(d.id)); prefs.levels = [...selected]; savePrefs(); } sfx('tap'); renderHome(); };
 $('pkNone').onclick = () => { if (byTheme()){ thSel = new Set(); saveTh(); } else { pickDecks().forEach(d => selected.delete(d.id)); prefs.levels = [...selected]; savePrefs(); } sfx('tap'); renderHome(); };
 const openPick = () => { $('msg').textContent = ''; show('pickScr'); renderHome(); };
+$('quickTh').onclick = e => { const b = e.target.closest('button'); if (!b) return; const t = b.dataset.q;
+  if (!byTheme()){ prefs.by = 'th'; thSel = new Set(); }
+  if (!t) thSel = new Set(); else thSel.has(t) ? thSel.delete(t) : thSel.add(t);
+  saveTh(); sfx('tap'); $('msg').textContent = ''; renderHome(); };
 $('topicBtn').onclick = () => { sfx('tap'); openPick(); };
 $('pkBack').onclick = () => { show('home'); renderHome(); };
 $('pkStart').onclick = () => { if (!picked() || !buildQueue().length) return; clearLive(); $('startBtn').onclick(); };   // a fresh round from what is ticked
