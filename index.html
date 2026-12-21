@@ -423,6 +423,17 @@ details.panel li{margin:6px 0}
 .quickTh{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -14px 8px;padding:2px 14px 4px}.quickTh::-webkit-scrollbar{display:none}
 .quickTh button{flex:none;border:2px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:17px;padding:6px 13px;min-height:44px;white-space:nowrap}
 .quickTh button[aria-pressed=true]{border-color:var(--accent);background:#e3f1f1;color:var(--accent);font-weight:700}
+.scope{margin:0 0 12px!important}
+#setCard{margin-top:12px}#setCard .setH{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 8px}#setCard .setH b{font-size:21px}
+.setTiles{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.sTile{font:inherit;font-family:var(--kai);font-size:27px;line-height:1.1;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:10px;padding:7px 9px 5px;min-width:52px;min-height:52px;text-align:center}
+.sTile small{display:block;font:700 11px/1.3 sans-serif;letter-spacing:2px;color:var(--accent);margin-top:3px}
+.sTile.done{background:var(--okbg);border-color:#9CC4A8}.sTile.sel{border-color:var(--accent);background:#e3f1f1}
+html:lang(en) .sTile{font-size:21px}
+.setNote{font-size:15px;color:var(--muted);margin:6px 0 0;line-height:1.5}
+.setAct{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.ownRow{display:flex;gap:8px}.ownRow input{flex:1;min-width:0;font:inherit;font-size:17px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.seg.ages{display:grid!important;grid-template-columns:repeat(5,1fr)}html:lang(en) .seg.ages{grid-template-columns:repeat(4,1fr)}
+#dLv{font:inherit;font-size:16px;padding:6px 8px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:44px}
 .pkBar{display:flex;align-items:center;gap:8px;margin:10px 0 0}.pkBar h2{flex:1;margin:0}.pkBar .btn:disabled{opacity:.45}
 #pkHint{margin:6px 0 14px}#pickScr{padding-bottom:calc(120px + env(safe-area-inset-bottom))}#pickScr #byPick{margin:4px 0 10px}#pickScr .dock .btn{width:100%}
 /* sticky start dock */
@@ -1060,9 +1071,10 @@ html:lang(en) #home #startMain {
 </header>
 
   <div class="polaroid ready">
-    <div class="asknest"><img class="hbf" src="assets/pics/butterfly.webp" alt=""><img class="hfl" src="assets/pics/flower.webp" alt=""></div><p class="rtitle" id="askT">今天一起看几张卡？</p>
+    <div class="asknest"><img class="hbf" src="assets/pics/butterfly.webp" alt=""><img class="hfl" src="assets/pics/flower.webp" alt=""></div><div class="seg scope" id="scopeSeg"><button data-v="set"></button><button data-v="free"></button></div><p class="rtitle" id="askT">今天一起看几张卡？</p>
     <div class="seg" id="size"><button data-n="5">5 张</button><button data-n="10">10 张</button><button data-n="15" class="on">15 张</button><button data-n="20">20 张</button></div>
     <div class="seg pool"><button data-p="zi" class="on">认字</button><button data-p="ci">认词</button></div>
+    <div id="setCard"></div>
     <button type="button" class="topicBtn" id="topicBtn"><b id="topicK">选主题</b><span id="topicV"></span><i aria-hidden="true">›</i></button>
     <div class="quickTh" id="quickTh"></div>
     <p class="note" id="modeNote"></p>
@@ -1109,7 +1121,7 @@ html:lang(en) #home #startMain {
     <summary>科学育儿小提示</summary>
     <ul id="tipsList">
       <li><b>短而常：</b>每次 5–10 分钟，在{{TA}}还想玩的时候停下，比一次练很久更有效。</li>
-      <li><b>新卡优先：</b>还没测过的卡先出。想让{{TA}}多体验成功，可以选 5 张，或在「怎么练」里选「今日练习」，夹一些{{TA}}会的卡。</li>
+      <li><b>先圈小范围：</b>一组大约 10 个，只练这些。在三个不同的日子读对，才算学会；老是认不出的，先留到以后。</li>
       <li><b>遗忘曲线：</b>认得的卡会在 1、2、4、7、15、30、60 天后再出现；到期后答对才往后推一格（同一天多答对几次不算），答错就明天再见。</li>
       <li><b>不用天天测：</b>一星期两三次、每次几分钟就够了。认字主要靠平时的亲子共读和指读，这里只是定期看看{{TA}}认得多少。</li>
       <li><b>夸努力，不夸聪明：</b>说「你看得好仔细」，比说「你真聪明」更能让{{TA}}愿意尝试难一点的卡。</li>
@@ -1138,18 +1150,36 @@ html:lang(en) #home #startMain {
   <p class="hint" id="testHint">听{{ZH}}读：读对了向右，还在学向左</p>
 </section>
 
+<section id="setScr" class="screen">
+  <div class="top"><button class="btn small" id="setBack"></button><h1 style="flex:1;margin:0 0 0 10px;font-size:24px" id="setTitle"></h1></div>
+  <div class="seg pool" style="margin-top:12px"><button data-p="zi" class="on">认字</button><button data-p="ci">认词</button></div>
+  <div class="pkBar"><h2 id="setInH"></h2><button class="btn small" id="setSug"></button><button class="btn small" id="setClr"></button></div>
+  <p class="setNote" id="setHint"></p>
+  <div class="setTiles" id="setIn"></div>
+  <div class="setAct" id="setAct" hidden></div>
+  <div id="laterBox"><h2 id="laterH"></h2><div class="setTiles" id="setLater"></div></div>
+  <h2 id="ownH"></h2>
+  <form class="ownRow" id="ownForm" autocomplete="off"><input id="ownIn" enterkeyhint="done"><button class="btn small" id="ownAdd"></button></form>
+  <p class="setNote" id="ownMsg" aria-live="polite"></p>
+  <h2 id="brH"></h2>
+  <div class="seg ages" id="brAge"></div>
+  <div class="quickTh" id="brTh" style="margin-top:8px"></div>
+  <div class="setTiles" id="brList"></div>
+  <div class="dock"><button class="btn primary" id="setDone"></button></div>
+</section>
+
 <section id="pickScr" class="screen">
   <div class="top"><button class="btn small" id="pkBack">← 回去</button><h1 style="flex:1;margin:0 0 0 10px;font-size:24px" id="pkTitle">选主题</h1></div>
     <div class="seg" id="byPick"><button data-by="th" class="on">按主题</button><button data-by="lv">按清单</button></div>
     <div id="gradeBox" hidden><p class="legend" id="gradeLbl" style="margin:2px 0 4px">主题里放哪些字</p>
-    <div class="seg grade" id="gradePick"><button data-g="0">学前</button><button data-g="1">小一</button><button data-g="2">小二</button><button data-g="3">小三</button><button data-g="4">小四</button><button data-g="5">小五</button><button data-g="6">小六</button><button data-g="7">全部</button></div>
-    <button class="linkbtn" id="cumBtn" style="margin:-2px 0 8px">☑ 连学前和前面的年级一起</button></div>
-    <div id="enLenBox" hidden>
-      <h2 style="margin-top:4px">Word length <span class="legend" id="enLenVal"></span></h2>
+    <div class="seg grade ages" id="gradePick"></div>
+    <button class="linkbtn" id="cumBtn" style="margin:-2px 0 8px">☑ 连更容易的一起</button></div>
+    <details id="enLenBox" hidden>
+      <summary class="linkbtn">Limit word length <span class="legend" id="enLenVal"></span></summary>
       <input type="range" id="enLen" min="2" max="9" step="1" value="3" aria-label="Longest word, in letters">
       <div class="lenScale"><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>Any</span></div>
       <p class="note" id="enLenNote"></p>
-    </div>
+    </details>
     <div class="pkBar"><h2 id="lvH">主题</h2><button class="btn small" id="pkAll">全选</button><button class="btn small" id="pkNone">全不选</button></div>
     <p class="note" id="pkHint"></p>
     <div class="levels" id="levels"></div>
@@ -1353,6 +1383,7 @@ html:lang(en) #home #startMain {
   <div class="dz" id="dZi"></div>
   <p class="sub" id="dInfo" style="text-align:center;margin:8px 0 0"></p>
   <ul class="hist" id="dHist"></ul>
+  <div class="setAct"><select id="dLv"></select><button class="btn small" id="dSet"></button></div>
   <div class="row wrap"><button class="btn small" id="dOk">标为认得</button><button class="btn small" id="dNo">标为还在学</button><button class="btn small danger" id="dClear">清除这张</button><button class="btn small" data-close>关闭</button></div>
 </div></div>
 
@@ -1403,7 +1434,7 @@ const STATIC_EN = {
   '#size [data-n="5"]':'5', '#size [data-n="10"]':'10', '#size [data-n="15"]':'15', '#size [data-n="20"]':'20',
   '#resultsBtn':'All cards', '#researchBtn':'The research', '#tipsBox > summary':'Tips for parents',
   '#tipsList':`<li><b>Short and often:</b> 5–10 minutes, and stop while they still wants to play.</li>
-    <li><b>New words first:</b> untested words come before repeats. For more easy wins, choose 5 cards or Daily review, which mixes in words they know.</li>
+    <li><b>Keep the set small:</b> about 10 words, and practise only those. A word is learned once they read it on three different days. Save stubborn ones for later.</li>
     <li><b>Forgetting curve:</b> words they read come back after 1, 2, 4, 7, 15, 30 and 60 days. Only a correct read on or after the due day moves a word on; a miss brings it back tomorrow.</li>
     <li><b>No need to test daily:</b> two or three short checks a week is plenty. They learn through shared reading and pointing at words; this page only checks their progress.</li>
     <li><b>Praise effort, not cleverness:</b> "You looked so carefully" helps more than "You're so smart".</li>
@@ -1501,7 +1532,40 @@ const change = (c, f) => { const r = R[c] || clean({}); R[c] = clean(f(r)); pers
 const addAnswer = (c, ok, manual) => { const t = stamp(); change(c, r => ({...r, h:[...r.h, manual ? [t, ok?1:0, 'm'] : [t, ok?1:0]], t})); return t; };
 
 /* ---- saving: one record per card on Claude, a copy on this device, and a queue of saves still to send ---- */
-let store = null, loaded = false;
+let store = null, loaded = false, waiting = false;
+/* practice sets, one each for zi / ci / en, plus lv = levels a parent has changed. Kept word by word: the newest change to a word wins,
+   so two phones can edit at once. s: 1 in the set, 2 saved for later, 0 taken out (for lv: the level) */
+const SETK = ['zi','ci','en','lv'], SETS_AT = LOCAL + '-sets', SETS = {};
+const setIn = (k, list) => { let ch = false; (Array.isArray(list) ? list : []).forEach(e => { const c = e?.c, s = +e?.s, t = +e?.t; if (typeof c !== 'string' || !c || len(c) > 24 || !Number.isInteger(s) || s < 0 || s > 9 || !Number.isFinite(t)) return;
+  const o = SETS[k].items[c]; if (!o || t > o.t){ SETS[k].items[c] = {s, t}; ch = true; } if (k !== 'lv') reg(c); }); return ch; };
+const setList = k => Object.entries(SETS[k].items).map(([c, v]) => ({c, s:v.s, t:v.t}));
+const reg = c => INFO[c] || (INFO[c] = {c, lv:0, own:true});      // a parent's own word
+const setLocal = () => writeJSON(SETS_AT, Object.fromEntries(SETK.map(k => [k, setList(k)])));
+SETK.forEach(k => SETS[k] = {items:{}});
+try { const o = JSON.parse(localStorage.getItem(SETS_AT)) || {}; SETK.forEach(k => setIn(k, o[k])); } catch(e){}
+const setDirty = new Set(SETK);                                 // checked against Claude once at the start
+function putWord(k, c, s){ if (k !== 'lv') reg(c); SETS[k].items[c] = {s, t:stamp()}; setLocal(); setDirty.add(k); pushSet(k); }
+function pushSet(k){
+  if (!store || !loaded) return;
+  const id = 'set-' + k;
+  chains[id] = (chains[id] || Promise.resolve()).then(async () => {
+    const ref = store.doc(`${ROOT}/sets/${k}`), snap = await ref.get(), cloud = snap.exists ? snap.data()?.list || [] : [];
+    const got = setIn(k, cloud), old = new Map(cloud.map(e => [e.c, +e.t])), sent = setList(k);
+    if (got) setLocal();
+    if (sent.some(e => old.get(e.c) !== e.t)) await ref.set({list:sent});
+    if (setList(k).every((e, i) => sent[i] && sent[i].t === e.t)) setDirty.delete(k);
+    if (got) refresh();
+  }).catch(() => { setDirty.add(k); setSync(L('有记录还没存到 Claude，已存在这台设备上，会自动再试','Some answers are not saved to Claude yet. They are kept on this device, and saving will retry automatically.')); });
+  return chains[id];
+}
+/* coming back to the page: fetch what the other phones saved */
+let lastPull = Date.now();
+async function pull(){
+  if (!store || !loaded || Date.now() - lastPull < 20000) return; lastPull = Date.now();
+  try { (await store.collection(`${ROOT}/cards`).get()).docs.forEach(d => { const v = d.data(); if (v?.c) R[v.c] = merge(v, R[v.c]); }); saveLocal(); } catch(e){}
+  await Promise.all(SETK.map(pushSet)); refresh();
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) pull(); });
 const chains = {};
 const setSync = t => $('sync').textContent = t;
 const hhmm = () => { const d = new Date(); return `${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`; };
@@ -1530,7 +1594,7 @@ function push(c){
 }
 function flush(){
   if (!store || !loaded) return;
-  readSet(PEND).forEach(push);
+  readSet(PEND).forEach(push); setDirty.forEach(pushSet);
   let L = []; try { L = JSON.parse(localStorage.getItem(SESS)) || []; } catch(e){}
   L.filter(s => !s.sent).forEach(s => store.doc(`${ROOT}/sessions/${s.start}`).set({...s, sent:true})
     .then(() => { let M = []; try { M = JSON.parse(localStorage.getItem(SESS)) || []; } catch(e){}
@@ -1538,13 +1602,13 @@ function flush(){
     .catch(() => {}));
 }
 addEventListener('online', flush);
-setInterval(() => { if (readSet(PEND).size) flush(); }, 60000);
+setInterval(() => { if (readSet(PEND).size || setDirty.size) flush(); }, 60000);
 
 (async () => {
   const timer = setTimeout(() => { if (!loaded) setSync(L('读取记录超时，记录暂存在这台设备上','Loading timed out. Records are kept on this device for now.')); }, 10000);
   try {
     store = null;
-    if (!store){ clearTimeout(timer); setSync(L('记录存在这台设备上，不会上传','Records stay on this device and are never uploaded')); return; }
+    if (!store){ waiting = false; setTimeout(refresh); clearTimeout(timer); setSync(L('记录存在这台设备上，不会上传','Records stay on this device and are never uploaded')); return; }
     const snap = await store.collection(`${ROOT}/cards`).get();
     const cloud = {};
     snap.docs.forEach(s => { const v = s.data(); if (v?.c) cloud[v.c] = v; });
@@ -1559,10 +1623,11 @@ setInterval(() => { if (readSet(PEND).size) flush(); }, 60000);
     writeJSON(PEND, [...p]); saveLocal();
     try { const ps = await store.doc(`${ROOT}/profile/info`).get(); if (ps.exists){ PROFILE = ps.data(); writeJSON(LOCAL + '-profile', PROFILE); renderAge(); } } catch(e){}
     try { (await store.collection(`${ROOT}/sessions`).get()).docs.forEach(d => addSess(d.data())); } catch(e){}
-    flush();
+    await Promise.race([Promise.all(SETK.map(pushSet)), new Promise(r => setTimeout(r, 8000))]);
+    waiting = false; flush();
     setSync(L(`记录已同步，存在 Claude 上 · ${Object.values(R).filter(r => r.h.length).length} 张卡有记录`, `Synced to Claude · ${Object.values(R).filter(r => r.h.length).length} cards have records`));
     refresh();
-  } catch(e){ clearTimeout(timer); setSync(L('读取记录失败，记录暂存在这台设备上，会自动再试','Could not load records. They are kept on this device, and loading will retry automatically.')); }
+  } catch(e){ waiting = false; setTimeout(refresh); clearTimeout(timer); setSync(L('读取记录失败，记录暂存在这台设备上，会自动再试','Could not load records. They are kept on this device, and loading will retry automatically.')); }
 })();
 
 /* age and school year, from the birth month and year entered on this device */
@@ -1597,7 +1662,7 @@ const savePrefs = () => writeJSON(PREFS, prefs);
 
 let selected = new Set((prefs.levels || []).filter(id => id > 6)), mode = prefs.mode, S = null, screen = 'home';
 function show(id){ screen = id; document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); window.scrollTo(0,0); }
-function refresh(){ if (screen === 'home' || screen === 'pickScr') renderHome(); else if (screen === 'results') renderResults(); }
+function refresh(){ if (screen === 'home' || screen === 'pickScr') renderHome(); else if (screen === 'results') renderResults(); else if (screen === 'setScr') renderSetScr(); }
 const shuffle = a => { for (let i=a.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [a[i],a[j]]=[a[j],a[i]]; } return a; };
 const uniq = a => { const seen = new Set(); return a.filter(x => !seen.has(x.c) && seen.add(x.c)); };   // English lists share some words
 const letters = w => w.replace(/[^a-z]/gi, '').length;
@@ -1621,10 +1686,33 @@ const buildGR = () => { GR = {}; BANK = new Set(); DECKS.forEach(d => { if (d.la
   ['zi','ci'].forEach(k => (d[k] || []).forEach(x => { if (!g) BANK.add(x.c); else if (!(x.c in GR) || g < GR[x.c]) GR[x.c] = g; })); }); };
 const gradeOf = c => { if (!GR) buildGR(); return GR[c] || 0; };
 const inBank = c => { if (!GR) buildGR(); return BANK.has(c); };
-let upto = prefs.upto ?? 1;   // 0 = 学前, 1-6 = 小一–小六 syllabus, 7 = everything
-let cum = prefs.cum ?? true;  // with a grade: also include 学前 and the grades before it
-const inRange = x => { if (isEN() || upto === 7) return true; const g = gradeOf(x.c), b = inBank(x.c);
-  return upto === 0 ? b : cum ? b || (g > 0 && g <= upto) : g === upto; };
+/* difficulty by age: 0-2 = about 4, 5, 6 (our estimate, a parent can change any word); 3-8 = 小一–小六 (MOE lists); 9 = the rest / everything */
+const LVN = {zh:['约 4 岁','约 5 岁','约 6 岁','小一','小二','小三','小四','小五','小六','其他'], en:['About age 4','About age 5','About age 6','','','','','','','P1 and up']};
+const LVB = {zh:['4 岁','5 岁','6 岁','小一','小二','小三','小四','小五','小六','全部'], en:['Age 4','Age 5','Age 6','','','','','','','All']};
+const LVS = () => isEN() ? [0,1,2,9] : [0,1,2,3,4,5,6,7,8,9];
+const lvName = n => LVN[isEN() ? 'en' : 'zh'][n];
+const AGE4 = new Set([...'猫爸妈哥姐弟妹爷奶公婆宝', ...'爸爸 妈妈 哥哥 姐姐 弟弟 妹妹 爷爷 奶奶 外公 外婆 公公 婆婆 宝宝 mummy daddy mum dad grandma grandpa brother sister baby red blue green yellow pink purple black white orange brown cat dog cow pig hen bird fish duck bee ant rabbit frog'.split(' ')]);
+const AGE5 = new Set('man men ran wig fig rug mop'.split(' '));
+const EN_AGE = {100:0, 109:0, 101:1, 107:1, 111:1, 125:1, 102:2, 105:2, 106:2, 108:2, 110:2, 113:2, 114:2};
+let AGEB = null;
+function ageBase(c){
+  if (!AGEB){ AGEB = {}; const put = (w, l) => { if (!(w in AGEB) || l < AGEB[w]) AGEB[w] = l; };
+    DECKS.forEach(d => { if (d.lang === 'en') d.en.forEach(x => put(x.c, EN_AGE[d.id] ?? 9)); else if (d.base) [...d.zi, ...d.ci].forEach(x => put(x.c, [0,1,1,2,2,2][d.id - 1])); }); }
+  if (AGE4.has(c)) return 0; if (AGE5.has(c)) return 1;
+  if (c in AGEB) return AGEB[c];
+  if (INFO[c]?.own) return 0;
+  if (/[a-z]/i.test(c)) return 9;
+  if (len(c) > 1) return Math.max(...[...c].map(ageBase));     // a word is as hard as its hardest character
+  const g = gradeOf(c); return g ? g + 2 : 9;
+}
+const levelOf = c => SETS.lv.items[c]?.s ?? ageBase(c);
+if (!prefs.age){   // first time with ages: carry over an earlier grade choice; word length no longer limits by default
+  const u = prefs.upto; prefs.age = {zh: u === 7 ? 9 : u >= 2 ? u + 2 : u === 1 ? 1 : 0, en: u >= 2 ? 9 : u === 1 ? 1 : 0}; prefs.enLen = 9;
+}
+const ageNow = () => prefs.age[isEN() ? 'en' : 'zh'];
+const setAge = n => { prefs.age[isEN() ? 'en' : 'zh'] = n; savePrefs(); };
+let cum = prefs.cum ?? true;  // also include everything easier
+const inRange = x => { const a = ageNow(); if (a === 9) return true; const l = levelOf(x.c); return cum ? l <= a : l === a; };
 const themeItems = () => allItems().filter(inRange);
 const byTheme = () => prefs.by === 'th';
 const picked = () => byTheme() ? 1 : pickDecks().filter(d => selected.has(d.id)).length;
@@ -1709,13 +1797,12 @@ function renderHome(){
   renderHero();
   const tot = {star:0, ok:0, no:0, new:0};
   document.querySelectorAll('#byPick button').forEach(b => b.classList.toggle('on', b.dataset.by === (prefs.by || 'lv')));
-  $('gradeBox').hidden = !byTheme() || isEN();
-  document.querySelectorAll('#gradePick button').forEach(b => b.classList.toggle('on', +b.dataset.g === upto));
-  const gN = n => '小' + '一二三四五六'[n-1];
-  $('cumBtn').hidden = !(upto >= 1 && upto <= 6);
-  $('cumBtn').textContent = (cum ? '☑' : '☐') + (upto === 1 ? ' 连学前的字一起' : ' 连学前和前面的年级一起');
-  $('gradeLbl').textContent = '主题里放：' + (upto === 0 ? '学前的字' : upto === 7 ? '全部的字（学前＋小一到小六）'
-    : !cum ? `${gN(upto)}课本的字（MOE 识读字）` : upto === 1 ? '学前的字＋小一课本的字' : `学前的字＋小一到${gN(upto)}课本的字`);
+  $('gradeBox').hidden = !byTheme();
+  $('gradePick').innerHTML = LVS().map(n => `<button data-g="${n}"${n === ageNow() ? ' class="on"' : ''}>${LVB[isEN() ? 'en' : 'zh'][n]}</button>`).join('');
+  const aN = ageNow();
+  $('cumBtn').hidden = aN === 9 || aN === 0;
+  $('cumBtn').textContent = (cum ? '☑ ' : '☐ ') + L('连更容易的一起','Include easier ones');
+  $('gradeLbl').textContent = L('难度：','Difficulty: ') + (aN === 9 ? L('全部','everything') : lvName(aN) + (cum && aN ? L('和更容易的',' and easier') : ''));
   const nOn = byTheme() ? tickedTh().length : picked(), nAll = byTheme() ? themeList().length : pickDecks().filter(d => P(d).length).length;
   { const q = $('quickTh'), x = q.scrollLeft, some = byTheme() && tickedTh().length;   // one tap picks a theme, right on the home page
     q.innerHTML = `<button data-q="" aria-pressed="${byTheme() && !some}">${L('全部','All')}</button>` + themeList().map(t => `<button data-q="${t.id}" aria-pressed="${!!(some && thSel.has(t.id))}">${t.i} ${esc(L(t.zh, t.en))}</button>`).join('');
@@ -1747,7 +1834,7 @@ function renderHome(){
   }
   for (const k in tot) tot[k] = 0; allItems().forEach(x => tot[st(x.c)]++);
   $('tStar').textContent = tot.star; $('tOk').textContent = tot.ok; $('tNo').textContent = tot.no; $('tNew').textContent = tot.new;
-  renderNote();
+  renderNote(); renderSetCard();
 }
 const MODES_ZH = {survey:'快速摸底', smart:'今日练习', all:'全部', wrong:'还在学的', new:'只看没测过的'};
 const MODES_EN = {survey:'Quick survey', smart:'Daily review', all:'All cards', wrong:'Not-yet cards', new:'Untested only'};
@@ -1762,7 +1849,9 @@ function readLive(){
     return L; } catch(e){ return null; }
 }
 function renderDock(n, lv){
-  const Lv = readLive();
+  if (setOn()){ dockSet(); return; }
+  $('startBtn').disabled = false;
+  const Lv = freeLive();
   $('pkStart').textContent = n ? T('start')(n) : picked() ? L('这一组没有要练的卡','Nothing to practise in this set') : L('先选一个','Pick one first'); $('pkStart').disabled = !n;
   $('freshBtn').hidden = !Lv;
   const nf = picked() ? Math.min(prefs.size, chosen().length) : 0;
@@ -1807,7 +1896,7 @@ function renderNote(){
   const lv = byTheme() ? (!thNames.length || thNames.length >= themeList().length ? L('全部主题','All themes') : short(thNames)) : lvNames.length ? short(lvNames.map(n => bareName(n))) : L('还没选','None yet');
   $('topicV').textContent = lv;
   const chips = [];
-  if (byTheme() && !isEN() && !(upto === 1 && cum)) chips.push(upto === 0 ? '只看学前' : upto === 7 ? '全部年级' : (cum ? '到小' : '只看小') + '一二三四五六'[upto-1]);
+  if (byTheme()) chips.push(ageNow() === 9 ? L('全部难度','All levels') : lvName(ageNow()));
   chips.push(MODES[mode]); if (isEN() && prefs.enLen < 9) chips.push(`≤${prefs.enLen} letters`);
   $('plan').innerHTML = picked() ? chips.map(c => `<span class="chip">${esc(c)}</span>`).join('') : '';
   $('modeNote').textContent = isEN() ? enNote(n, nw) : !picked() ? '先点「选主题」选一个主题或清单。'
@@ -1838,7 +1927,7 @@ $('quickTh').onclick = e => { const b = e.target.closest('button'); if (!b) retu
 $('topicBtn').onclick = () => { sfx('tap'); openPick(); };
 $('pkBack').onclick = () => { show('home'); renderHome(); };
 $('pkStart').onclick = () => { if (!picked() || !buildQueue().length) return; clearLive(); $('startBtn').onclick(); };   // a fresh round from what is ticked
-$('gradePick').onclick = e => { const b = e.target.closest('button'); if (!b) return; upto = +b.dataset.g; prefs.upto = upto; savePrefs(); sfx('tap'); $('msg').textContent = ''; renderHome(); };
+$('gradePick').onclick = e => { const b = e.target.closest('button'); if (!b) return; setAge(+b.dataset.g); sfx('tap'); $('msg').textContent = ''; renderHome(); };
 $('byPick').onclick = e => { const b = e.target.closest('button'); if (!b) return; prefs.by = b.dataset.by;
   if (!byTheme() && !pickDecks().some(d => selected.has(d.id))){ selected.add(isEN() ? 101 : 31); prefs.levels = [...selected]; }
   savePrefs(); $('msg').textContent=''; renderHome(); };
@@ -1846,6 +1935,122 @@ const setMode = m => { mode = m; prefs.mode = m; savePrefs(); [...$('mode').chil
 $('mode').onclick = e => { const m = e.target.dataset.m; if (m){ $('msg').textContent=''; setMode(m); } };
 const setSize = n => { prefs.size = n; savePrefs(); [...$('size').children].forEach(b => b.classList.toggle('on', +b.dataset.n === n)); if (screen === 'home') renderNote(); };
 $('size').onclick = e => { const n = +e.target.dataset.n; if (n) setSize(n); };
+
+/* ---------- 这组练习 / practice set ---------- */
+let view = 'set', again = false, edSel = null, edLv = null, edTh = '';
+const SET_N = 10, ROUND_N = 5, NEED = 3;
+const setOn = () => view === 'set';
+const setLive = () => { const l = readLive(); return l && l.mode === 'set' && l.pool === pool ? l : null; };
+const freeLive = () => { const l = readLive(); return l && l.mode !== 'set' ? l : null; };
+const inSet = (s = 1, k = pool) => Object.entries(SETS[k].items).filter(([, v]) => v.s === s).sort((a, b) => a[1].t - b[1].t).map(([c]) => reg(c));
+const firstByDay = c => { const d = {}; (R[c]?.h || []).forEach(([t, o]) => { const k = dayOf(t); if (!(k in d)) d[k] = o; }); return d; };   // only the first answer of a day counts
+const okDays = c => Object.values(firstByDay(c)).filter(Boolean).length;
+const secure = c => !!R[c]?.last && okDays(c) >= NEED;
+const setState = () => { const m = inSet(); return !m.length ? 'none' : m.every(x => secure(x.c)) ? 'done' : 'on'; };
+const unit = n => pool === 'zi' ? `${n} 个字` : pool === 'ci' ? `${n} 个词` : `${n} word${n === 1 ? '' : 's'}`;
+const dots = c => { const n = secure(c) ? NEED : Math.min(NEED - (R[c]?.last ? 0 : 1), okDays(c)); return '●'.repeat(n) + '○'.repeat(NEED - n); };
+const STARTER = {zi:[...'大小二八九十爸月鸟云口手人水火木树草羊笑走头只'], ci:'爸爸 妈妈 爷爷 奶奶 哥哥 姐姐 弟弟 妹妹 宝宝 大小 月亮 太阳 上下 多少'.split(' '), en:'mummy daddy baby dog red blue cow duck fish bird hat green yellow sister brother hen pig cat bee pink big frog grandma grandpa rabbit black white bat van ten'.split(' ')};
+function suggest(n, age = ageNow()){       // not learned yet, at the chosen age, easiest first
+  const a = age === 9 ? 0 : age, first = a === 0 ? STARTER[pool] : [];
+  const far = x => { const i = first.indexOf(x.c), l = levelOf(x.c); return i >= 0 && l === 0 ? i - 1000 : l >= a ? (l - a) * 10 : (a - l) * 10 + 5; };
+  return allItems().filter(x => x.lv !== 100 && !knows(x.c) && !secure(x.c) && !(SETS[pool].items[x.c]?.s)).map((x, i) => [far(x), i, x]).sort((p, q) => p[0] - q[0] || p[1] - q[1]).slice(0, Math.max(0, n)).map(e => e[2]);
+}
+const nextUp = () => suggest(SET_N - inSet().filter(x => !secure(x.c)).length);
+function fillSet(age){ const add = suggest(SET_N - inSet().filter(x => !secure(x.c)).length, age); inSet().filter(x => secure(x.c)).forEach(x => putWord(pool, x.c, 0)); add.forEach(x => putWord(pool, x.c, 1)); again = false; }
+/* a round: up to 5 cards, all from the set. About 3 to learn, 2 they can read; words already read today wait their turn */
+function buildSet(){
+  const t = today(), rank = x => { const d = firstByDay(x.c)[t]; return d === undefined ? 0 : d ? 2 : 1; };
+  const at = x => { const h = R[x.c]?.h || []; return h.length ? h[h.length - 1][0] : 0; };
+  const m = shuffle(inSet()).sort((a, b) => rank(a) - rank(b) || secure(a.c) - secure(b.c) || at(a) - at(b));
+  const easy = m.filter(x => knows(x.c)), learn = m.filter(x => !knows(x.c)), nL = Math.min(learn.length, Math.max(3, ROUND_N - easy.length));
+  return arrange(learn.slice(0, nL), easy.slice(0, ROUND_N - nL));
+}
+function startSet(){
+  if (waiting) return;
+  const s = setState();
+  if (s === 'none' || (s === 'done' && !again)){ if (nextUp().length){ fillSet(); sfx('tap'); renderHome(); } else openSet(); return; }
+  startSession(buildSet(), 'set');
+}
+const sTile = (x, cls = '', d = true) => `<button type="button" class="sTile ${cls}" data-c="${esc(x.c)}">${esc(x.c)}${d ? `<small aria-label="${L('读对的天数','Days read')}: ${Math.min(NEED, okDays(x.c))} / ${NEED}">${dots(x.c)}</small>` : ''}</button>`;
+function renderSetCard(){
+  const on = setOn();
+  document.querySelectorAll('#scopeSeg button').forEach(b => { b.classList.toggle('on', b.dataset.v === view); b.textContent = b.dataset.v === 'set' ? L('这组练习','Practice set') : L('自由选','Free choice'); });
+  ['askT','size','topicBtn','quickTh'].forEach(id => $(id).hidden = on); document.querySelector('.adjRow').hidden = on; $('setCard').hidden = !on;
+  if (!on) return;
+  const s = setState(), m = inSet(), edit = `<button class="linkbtn" data-a="edit">${s === 'on' ? L('改这一组','Edit set') : L('自己选','Choose my own')}</button>`;
+  let h;
+  if (waiting) h = `<p class="setNote">${L('正在读取这组练习…','Loading the practice set…')}</p>`;
+  else if (s === 'on' || (s === 'done' && again)){
+    const n = m.filter(x => secure(x.c)).length, t = today(), left = m.some(x => !secure(x.c) && !firstByDay(x.c)[t]);
+    const hard = m.find(x => !knows(x.c) && Object.entries(firstByDay(x.c)).filter(([d, o]) => !o && +d >= dayOf(SETS[pool].items[x.c].t)).length >= 4);
+    h = `<div class="setH"><b>${L('只练这 ','Only these ')}${unit(m.length)}</b>${edit}</div><div class="setTiles">${m.map(x => sTile(x, secure(x.c) ? 'done' : '')).join('')}</div>
+      <p class="setNote">${L(`在 ${NEED} 个不同的日子读对，就算学会。学会了 ${n} / ${m.length}`, `Learned once read on ${NEED} different days. Learned ${n} of ${m.length}`)}</p>`
+      + (left ? '' : `<p class="setNote">${L('今天都读过了，明天再来会记得更牢。','All read today. Coming back tomorrow helps them stick.')}</p>`)
+      + (hard ? `<p class="setNote">${L(`「${esc(hard.c)}」练了几天还没认出，不急。`, `"${esc(hard.c)}" is taking a while. No rush.`)} <button class="linkbtn" data-a="later" data-c="${esc(hard.c)}">${L('留到以后','Save for later')}</button></p>` : '');
+  } else {
+    const nx = nextUp();
+    h = `<div class="setH"><b>${s === 'done' ? L('这一组学完啦！下一组：','Set finished! Next set:') : L('先圈定一小组，只练这些','Start with a small set')}</b></div>
+      <div class="setTiles">${nx.map(x => sTile(x, '', false)).join('')}</div><p class="setNote">${L(`建议的字词（${lvName(ageNow() === 9 ? 0 : ageNow())}）。点下面的按钮就用这一组，之后随时可以改。`, `Suggested words (${lvName(ageNow() === 9 ? 0 : ageNow()).toLowerCase()}). Tap the button below to use them. You can change them any time.`)}</p>${edit}`
+      + (s === 'done' ? ` <button class="linkbtn" data-a="again" style="margin-left:14px">${L('再练这一组','Practise this set again')}</button>` : '');
+  }
+  $('setCard').innerHTML = h;
+}
+function dockSet(){
+  const s = setState(), Lv = setLive(), ready = s === 'on' || (s === 'done' && again), nx = ready ? 0 : nextUp().length;
+  $('pkStart').disabled = true;
+  $('freshBtn').hidden = !Lv; $('flashBtn').hidden = waiting || !ready; $('flashMain').textContent = L('📖 一起学闪卡', '📖 Learn with flashcards');
+  $('startBtn').disabled = waiting; $('startSub').textContent = '';
+  $('startMain').textContent = waiting ? L('正在读取…','Loading…') : Lv ? L(`▶ 继续（还剩 ${Lv.q.length - Lv.i} 张）`, `▶ Carry on (${Lv.q.length - Lv.i} left)`)
+    : ready ? T('start')(Math.min(ROUND_N, inSet().length)) : !nx ? L('自己选','Choose words') : L(`就练这 ${unit(nx)}`, `Use these ${unit(nx)}`);
+}
+$('scopeSeg').onclick = e => { const b = e.target.closest('button'); if (!b) return; view = b.dataset.v; sfx('tap'); $('msg').textContent = ''; renderHome(); };
+$('setCard').onclick = e => { const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a; sfx('tap');
+  if (a === 'later'){ putWord(pool, b.dataset.c, 2); renderHome(); } else if (a === 'again'){ again = true; renderHome(); } else openSet(a ? null : b.dataset.c); };
+function openSet(c){ edSel = c && SETS[pool].items[c]?.s === 1 ? c : null; edLv = ageNow() === 9 ? 0 : ageNow(); edTh = ''; $('ownMsg').textContent = ''; $('ownIn').value = ''; show('setScr'); renderSetScr(); }
+function renderSetScr(){
+  if (isEN() && !LVS().includes(edLv)) edLv = 0;
+  const m = inSet(), later = inSet(2);
+  $('setBack').textContent = L('← 回去','← Back'); $('setTitle').textContent = L('改这组练习','Edit practice set');
+  $('setInH').textContent = L(`这一组 · ${m.length}`, `In the set · ${m.length}`);
+  $('setSug').textContent = L('补到 10 个','Fill to 10'); $('setSug').disabled = m.filter(x => !secure(x.c)).length >= SET_N; $('setClr').textContent = L('清空','Clear'); $('setClr').disabled = !m.length;
+  $('setHint').textContent = !m.length ? L('还没有字词。点「补到 10 个」，或在下面挑。','Nothing yet. Tap "Fill to 10", or pick words below.') : m.length > 15 ? L('有点多，一组 10 个左右比较容易学会。','That is a lot. About 10 is easier to finish.') : L('点一个字词，可以拿掉或留到以后。','Tap a word to take it out or save it for later.');
+  $('setIn').innerHTML = m.map(x => sTile(x, (secure(x.c) ? 'done ' : '') + (x.c === edSel ? 'sel' : ''))).join('');
+  $('setAct').hidden = !edSel;
+  $('setAct').innerHTML = edSel ? `<button class="btn small" data-s="0">${L(`拿掉「${esc(edSel)}」`, `Take out "${esc(edSel)}"`)}</button><button class="btn small" data-s="2">${L('留到以后','Save for later')}</button>` : '';
+  $('laterBox').hidden = !later.length; $('laterH').textContent = L('留到以后（点一下放回来）','Saved for later (tap to bring back)'); $('setLater').innerHTML = later.map(x => sTile(x, '', false)).join('');
+  $('ownH').textContent = L('输入自己的字词','Type your own words'); $('ownAdd').textContent = L('加进去','Add');
+  $('ownIn').placeholder = pool === 'zi' ? '例如：山水火' : pool === 'ci' ? '例如：苹果 学校' : 'e.g. sun, bus, apple'; $('ownIn').setAttribute('aria-label', $('ownH').textContent);
+  $('brH').textContent = L('按年龄挑','Pick by age');
+  $('brAge').innerHTML = LVS().map(n => `<button data-g="${n}"${n === edLv ? ' class="on"' : ''}>${n === 9 ? L('其他','P1 and up') : LVB[isEN() ? 'en' : 'zh'][n]}</button>`).join('');
+  const at = allItems().filter(x => levelOf(x.c) === edLv), ths = THM.themes.filter(t => at.some(x => themeOf(x) === t.id));
+  if (edTh && !ths.some(t => t.id === edTh)) edTh = '';
+  const q = $('brTh'), sx = q.scrollLeft;
+  q.innerHTML = `<button data-q="" aria-pressed="${!edTh}">${L('全部','All')}</button>` + ths.map(t => `<button data-q="${t.id}" aria-pressed="${edTh === t.id}">${t.i} ${esc(L(t.zh, t.en))}</button>`).join(''); q.scrollLeft = sx;
+  $('brList').innerHTML = at.filter(x => !edTh || themeOf(x) === edTh).map(x => { const on = SETS[pool].items[x.c]?.s === 1; return `<button type="button" class="sTile ${on ? 'sel' : secure(x.c) ? 'done' : ''}" data-c="${esc(x.c)}" aria-pressed="${on}">${esc(x.c)}</button>`; }).join('');
+  $('setDone').textContent = L(`好了 · ${unit(m.length)}`, `Done · ${unit(m.length)}`);
+}
+const editWord = (c, s) => { putWord(pool, c, s); again = false; edSel = null; if (setLive()) clearLive(); sfx('tap'); renderSetScr(); };
+$('setIn').onclick = e => { const b = e.target.closest('[data-c]'); if (b){ edSel = edSel === b.dataset.c ? null : b.dataset.c; renderSetScr(); } };
+$('setAct').onclick = e => { const b = e.target.closest('[data-s]'); if (b && edSel) editWord(edSel, +b.dataset.s); };
+$('setLater').onclick = e => { const b = e.target.closest('[data-c]'); if (b) editWord(b.dataset.c, 1); };
+$('brList').onclick = e => { const b = e.target.closest('[data-c]'); if (b) editWord(b.dataset.c, SETS[pool].items[b.dataset.c]?.s === 1 ? 0 : 1); };
+$('brAge').onclick = e => { const b = e.target.closest('button'); if (b){ edLv = +b.dataset.g; sfx('tap'); renderSetScr(); } };
+$('brTh').onclick = e => { const b = e.target.closest('button'); if (b){ edTh = b.dataset.q; sfx('tap'); renderSetScr(); } };
+$('setSug').onclick = () => { if (setLive()) clearLive(); fillSet(edLv); sfx('tap'); renderSetScr(); };
+$('setClr').onclick = () => { inSet().forEach(x => putWord(pool, x.c, 0)); if (setLive()) clearLive(); edSel = null; sfx('tap'); renderSetScr(); };
+$('setBack').onclick = $('setDone').onclick = () => { view = 'set'; show('home'); renderHome(); };
+$('ownForm').onsubmit = e => { e.preventDefault();
+  const raw = $('ownIn').value.trim(); if (!raw) return;
+  const parts = pool === 'zi' ? [...raw].filter(ch => !/[\s,，、。.;；]/.test(ch)) : raw.split(/[\s,，、。;；]+/).filter(Boolean);
+  const good = [], bad = [];
+  uniq(parts.map(c => ({c}))).forEach(({c}) => { if (isEN() && !INFO[c]) c = INFO[c.toLowerCase()] || c !== c.toUpperCase() ? c.toLowerCase() : c;
+    (pool === 'zi' ? /^\p{Script=Han}$/u : pool === 'ci' ? /^\p{Script=Han}{2,6}$/u : /^[A-Za-z][A-Za-z'’-]{0,19}$/).test(c) ? good.push(c) : bad.push(c); });
+  good.forEach(c => putWord(pool, c, 1)); if (good.length && setLive()) clearLive(); again = false;
+  $('ownIn').value = bad.join(' ');
+  $('ownMsg').textContent = (good.length ? L(`加了：${good.join('、')}`, `Added: ${good.join(', ')}`) : '') + (bad.length ? L(`　加不了：${bad.join('、')}`, `. Could not add: ${bad.join(', ')}`) : '');
+  renderSetScr(); };
+$('dLv').onchange = e => { putWord('lv', cur, +e.target.value); };
+$('dSet').onclick = () => { putWord(pool, cur, SETS[pool].items[cur]?.s === 1 ? 0 : 1); if (setLive()) clearLive(); openDetail(cur); };
 
 /* 快速摸底: untested cards only; seen cards fill in only when the untested ones run out */
 function buildSurvey(items, N){
@@ -1874,7 +2079,8 @@ function arrange(hard, easy){                               // known cards first
 
 $('startBtn').onclick = () => { fromPick = false;
   unlockAudio();
-  const lv = readLive();
+  if (setOn() && !setLive()){ startSet(); return; }
+  const lv = setOn() ? setLive() : freeLive();
   if (lv){ setPool(lv.pool); S = {q:lv.q.map(c => INFO[c]), i:lv.i, log:lv.log, t0:lv.t0, pool:lv.pool, mode:lv.mode}; show('test'); renderCard(); return; }
   if (!picked()){ openPick(); return; }
   const q = buildQueue();
@@ -1891,7 +2097,7 @@ const coachCatalog = () => ({
   upto: 'Chinese themes only: 0 = preschool characters only, 1-6 = a primary grade (小一–小六) MOE syllabus, 7 = everything; default 1', cum: 'with upto 1-6: true = also include preschool and earlier grades (revision), false = only that grade; default true'
 });
 const coachSay = t => { $('coachMsg').textContent = t; };
-function applyCoach(j){
+function applyCoach(j){ view = 'free';
   const cat = coachCatalog(), done = [];
   const lang = j.lang === 'en' || j.lang === 'zh' ? j.lang : (isEN() ? 'en' : 'zh');
   if ((lang === 'en') !== isEN()) setPool(lang === 'en' ? 'en' : (prefs.zhPool || 'zi'));
@@ -1906,7 +2112,7 @@ function applyCoach(j){
   }
   if (prefs.by === 'lv' && !DECKS.some(d => selected.has(d.id) && d.lang === lang && !d.base)){   // nothing of this language picked: fall back to all its themes
     prefs.by = 'th'; thSel = new Set(); saveTh(); }
-  if (lang === 'zh' && Number.isInteger(+j.upto) && j.upto !== null && +j.upto >= 0 && +j.upto <= 7){ upto = +j.upto; prefs.upto = upto; }
+  if (lang === 'zh' && Number.isInteger(+j.upto) && j.upto !== null && +j.upto >= 0 && +j.upto <= 7){ setAge(+j.upto === 0 ? 2 : +j.upto === 7 ? 9 : +j.upto + 2); }
   if (lang === 'zh' && typeof j.cum === 'boolean'){ cum = j.cum; prefs.cum = cum; }
   if (cat.modes[j.mode]) setMode(j.mode);
   if (cat.sizes.includes(+j.size)) setSize(+j.size);
@@ -2003,7 +2209,7 @@ function renderFlash(){
       <p class="endS">${L(`看了 ${F.q.length} 张卡`, `You looked at ${F.q.length} card${F.q.length===1?'':'s'}`)}</p>
       <button class="btn primary" id="flashTest">${L(`现在测测这 ${F.q.length} 张卡`, `Test these ${F.q.length} cards`)}</button>
       <button class="btn" id="flashDone">${L('今天到这里','That’s it for today')}</button></div></div>`;
-    $('flashTest').onclick = () => startSession(newFirst(F.q));
+    $('flashTest').onclick = () => startSession(newFirst(F.q), F.set ? 'set' : mode);
     $('flashDone').onclick = () => $('flashQuit').onclick();
     return;
   }
@@ -2108,7 +2314,7 @@ function renderFlashPick(){
     fpTheme = null;
   }
   const ths = themeList().map(t => [t, themeItems().filter(x => themeOf(x) === t.id).length]).filter(([, n]) => n);
-  let h = `<h3 class="lvGrp">${L('按主题', 'By theme')}${isEN() ? '' : `<span class="legend"> · ${esc($('gradeLbl').textContent.replace('主题里放：', ''))}</span>`}</h3><div class="levels">`
+  let h = `<h3 class="lvGrp">${L('按主题', 'By theme')}<span class="legend"> · ${esc($('gradeLbl').textContent)}</span></h3><div class="levels">`
     + ths.map(([t, n]) => tile(`data-fth="${t.id}"`, TH_ST[t.id], L(t.zh, t.en), n)).join('') + '</div>';
   let last = '', open = false;
   pickDecks().filter(d => P(d).length).forEach(d => {
@@ -2118,7 +2324,7 @@ function renderFlashPick(){
   });
   $('fpList').innerHTML = h + (open ? '</div>' : '');
 }
-$('flashBtn').onclick = () => { fpTheme = null; fpSong = null; fromPick = false; show('flashPick'); renderFlashPick(); };
+$('flashBtn').onclick = () => { if (setOn()){ fromPick = false; const q = buildSet(); if (q.length){ openFlash(q); F.set = true; } return; } fpTheme = null; fpSong = null; fromPick = false; show('flashPick'); renderFlashPick(); };
 $('fpBack').onclick = () => { if (fpSong){ fpSong = null; window.__editLyr = false; renderFlashPick(); setTimeout(() => window.scrollTo(0, fpScroll), 0); return; } if (fpTheme){ fpTheme = null; renderFlashPick(); window.scrollTo(0, 0); return; } show('home'); renderHome(); };
 $('fpNow').onclick = startFlash;
 $('fpList').onclick = e => { const b = e.target.closest('button'); if (!b) return;
@@ -2210,7 +2416,7 @@ document.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', (
 const BF = document.querySelector('#pfill .bf').outerHTML;
 
 /* ---------- TEST ---------- */
-function startSession(q){ S = {q, i:0, log:[], t0:stamp(), pool, mode}; saveLive(); show('test'); renderCard(); }
+function startSession(q, m = mode){ S = {q, i:0, log:[], t0:stamp(), pool, mode:m}; saveLive(); show('test'); renderCard(); }
 let busy = false;
 function renderCard(){
   const st_ = $('stage'); st_.innerHTML = '';
@@ -2228,12 +2434,12 @@ function renderCard(){
 function makeCard(x, back){
   const el = document.createElement('div');
   el.className = 'card' + (back ? ' back' : '');
-  const deck = DECKS.find(d => d.id === x.lv);
+  const deck = DECKS.find(d => d.id === x.lv) || {base:true, name:'', lang:/[a-z]/i.test(x.c) ? 'en' : 'zh'};
   if (back){ el.innerHTML = ''; return el; }      // the card underneath stays blank: no peeking
   const en = deck.lang === 'en';
   const words = '';
   if (en){
-    el.innerHTML = `<span class="tag">${esc(deck.name)}</span><span class="stamp ok">✓ Read it</span><span class="stamp no">Not yet</span>
+    el.innerHTML = `${deck.name ? `<span class="tag">${esc(deck.name)}</span>` : ''}<span class="stamp ok">✓ Read it</span><span class="stamp no">Not yet</span>
     <div class="in"><div class="zi enw" style="font-size:min(${Math.round(330 / (0.6 * Math.max(2, x.c.length)))}px,190px,26vh)">${esc(x.c)}</div></div>`;
     return el;
   }
@@ -2314,7 +2520,7 @@ function finish(){
   const okL = S.log.filter(l => l.ok), noL = S.log.filter(l => !l.ok).map(l => l.c);
   const review = okL.filter(l => (R[l.c]?.h || []).some(e => e[0] < l.t)).length, firstTime = okL.length - review;
   const pct = okL.length / S.log.length;
-  $('sumCheer').textContent = T('cheer')(S.log.length);
+  $('sumCheer').textContent = S.mode === 'set' && setState() === 'done' ? L('这一组全都学会啦！你一直很认真地练。','You learned the whole set! You kept on practising.') : T('cheer')(S.log.length);
   sfx('done', 380); buzz('done');
   $('sumScore').textContent = L(`认得 ${okL.length} / ${S.log.length}`, `Read ${okL.length} / ${S.log.length}`);
   const parts = [];
@@ -2326,7 +2532,7 @@ function finish(){
   $('sumWrong').innerHTML = tiles(noL, 'no') || `<span class="sub">${L('没有！全部认得 🎉','None! They read them all! 🎉')}</span>`;
   $('retryBtn').hidden = !noL.length;
   $('retryBtn').textContent = L(`再看看这 ${noL.length} 张还在学的`, `Try these ${noL.length} not-yet cards again`);
-  $('retryBtn').onclick = () => startSession(shuffle(S.q.filter(x => noL.includes(x.c))));
+  $('retryBtn').onclick = () => startSession(shuffle(S.q.filter(x => noL.includes(x.c))), S.mode);
   $('missFlashBtn').hidden = !noL.length;
   $('missFlashBtn').textContent = L(`📖 用闪卡复习这 ${noL.length} 张`, `📖 Practise these ${noL.length} with flashcards`);
   $('missFlashBtn').onclick = () => openFlash(shuffle(S.q.filter(x => noL.includes(x.c))), fromPick);
@@ -2354,6 +2560,9 @@ function openDetail(c){
   $('dInfo').textContent = r?.h.length
     ? L(`${label} · 测过 ${r.h.length} 次，认得 ${r.ok} 次 · 下次复习：${r.due <= today() ? '今天' : dayLabel(r.due)}`, `${label} · checked ${r.h.length} time${r.h.length===1?'':'s'}, read correctly ${r.ok} · next review: ${r.due <= today() ? 'today' : dayLabel(r.due)}`)
     : L('还没测过','Not tested yet');
+  $('dLv').innerHTML = LVS().map(n => `<option value="${n}"${n === levelOf(c) ? ' selected' : ''}>${L('难度：','Level: ')}${lvName(n)}</option>`).join('');
+  $('dLv').setAttribute('aria-label', L('难度','Level'));
+  $('dSet').textContent = SETS[pool].items[c]?.s === 1 ? L('从这组练习拿掉','Take out of practice set') : L('加进这组练习','Add to practice set');
   $('dHist').innerHTML = (r?.h || []).slice().reverse().map(([t,o,m]) =>
     `<li><span>${esc(when(t))}</span><span><b class="${o?'g':'r'}">${o ? L('✓ 认得','✓ Read') : L('✗ 还在学','✗ Not yet')}</b>${m ? L(' <i>（手动）</i>',' <i>(marked by hand)</i>') : ''}</span></li>`).join('');
   $('detailBox').classList.add('on');
@@ -2400,7 +2609,7 @@ $('copyBtn').onclick = () => copyText($('exportText'), $('copyBtn'), L('复制',
 
 $('backupBtn').onclick = () => {
   const cards = {}; for (const c in R) cards[c] = {h:R[c].h, x:R[c].x, clr:R[c].clr, t:R[c].t};
-  $('bkText').value = JSON.stringify({app:'zi-garden', v:3, saved:Date.now(), cards});
+  $('bkText').value = JSON.stringify({app:'zi-garden', v:3, saved:Date.now(), cards, sets:Object.fromEntries(SETK.map(k => [k, setList(k)]))});
   $('bkMsg').textContent = L(`共 ${Object.values(R).filter(r => r.h.length).length} 张卡的记录。`, `Records for ${Object.values(R).filter(r => r.h.length).length} cards.`);
   $('backupBox').classList.add('on');
 };
@@ -2410,6 +2619,7 @@ $('bkRestore').onclick = () => {
   const cards = d?.app === 'zi-garden' && d.cards && typeof d.cards === 'object' ? d.cards : null;
   if (!cards){ $('bkMsg').textContent = L('这段文字不是这个页面的备份，请把完整的备份贴进来。','This is not a backup from this page. Paste the whole backup in.'); return; }
   let n = 0;
+  if (d.sets) SETK.forEach(k => { if (setIn(k, d.sets[k])){ setLocal(); setDirty.add(k); pushSet(k); } });
   for (const c in cards){
     if (!INFO[c]) continue;
     const v = cards[c];
@@ -2449,7 +2659,7 @@ hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
     <option value="7">7月 Jul</option><option value="8">8月 Aug</option><option value="9">9月 Sep</option><option value="10">10月 Oct</option><option value="11">11月 Nov</option><option value="12">12月 Dec</option></select>
   <select id="nmYear" aria-label="Year"><option value="">年 Year</option></select></div>
   <p class="small" id="nmAgeOut"></p>
-  <p class="small">出生年月只用来算年龄和年级，选合适的起点（卡片数量、年级、英文词长度），之后随时可以在「调整设置」里改。<br>The birth month and year only work out age and school year, to set a starting point (cards per round, school grade, English word length). You can change it any time in the settings.</p>
+  <p class="small">出生年月只用来算年龄和年级，选合适的起点（卡片数量、难度），之后随时可以在「调整设置」里改。<br>The birth month and year only work out age and school year, to set a starting point (cards per round, difficulty). You can change it any time in the settings.</p>
   <p class="small hs">📱 想放在手机主屏幕上，建议先放，再从主屏幕打开这里填资料：<br>· iPhone / iPad：Safari 的「分享 → 添加到主屏幕」（主屏幕上的 App 和 Safari 的记录分开存）<br>· Android：Chrome 右上角「⋮ → 添加到主屏幕」或「安装应用」<br>To keep it on your home screen, add it first, then open it from there to fill this in:<br>· iPhone / iPad: in Safari, Share → Add to Home Screen (the home-screen app keeps its own records, separate from Safari)<br>· Android: in Chrome, ⋮ → Add to Home screen or Install app</p>
   <button class="btn primary" id="nmSave">好了 · Done</button>
   <p class="small">清除浏览器资料会删掉记录，可在「备份 / 恢复」复制一份。<br>Clearing the browser's data deletes the records; use Backup / restore to keep a copy.</p>
@@ -2508,13 +2718,13 @@ hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
     N = {zh:z, en:e, sex, bm, by};
     try { localStorage.setItem(K, JSON.stringify(N)); } catch(err){ warn('这台设备存不了资料（可能是无痕浏览）· This device can’t save (private browsing?)'); return; }
     if (first || ageChanged){
-      // a starting point from age: cards per round, school grade for the Chinese themes, English word length
+      // a starting point from age: cards per round, difficulty by age
       const PK = 'zi-garden-v1-prefs'; let P = {}; try { P = JSON.parse(localStorage.getItem(PK)) || {}; } catch(err){}
       const i = info(bm, by) || {age:5, g:-1}, a = i.age, g = i.g;
       P.size = a <= 4 ? 10 : 15;
-      P.upto = a <= 4 ? 0 : g <= 1 ? 1 : Math.min(6, g);
+      const pre = Math.max(0, Math.min(2, a - 4)); P.age = {zh: g >= 1 ? Math.min(8, g + 2) : pre, en: g >= 1 ? 9 : pre};
       P.cum = true;
-      P.enLen = a <= 4 ? 3 : g <= 0 ? 4 : g === 1 ? 5 : 9;
+      P.enLen = 9;
       try { localStorage.setItem(PK, JSON.stringify(P)); } catch(err){}
       location.reload(); return;
     }
