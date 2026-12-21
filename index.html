@@ -424,6 +424,13 @@ details.panel li{margin:6px 0}
 .quickTh button{flex:none;border:2px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:17px;padding:6px 13px;min-height:44px;white-space:nowrap}
 .quickTh button[aria-pressed=true]{border-color:var(--accent);background:#e3f1f1;color:var(--accent);font-weight:700}
 .scope{margin:0 0 12px!important}
+#home .ready .scope button{padding:6px 2px;font-size:clamp(14px,4vw,17px);letter-spacing:0;flex:1 1 auto}.scope button.on::before{content:none!important}
+.goalRow{display:block;width:100%;text-align:left;margin:0 0 14px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:#fffaf0;min-height:52px;font-size:clamp(15px,4.2vw,17px);line-height:1.35}
+.goalRow .gT>*{white-space:nowrap}#startMain{white-space:nowrap;font-size:min(1em,5.6vw)}.goalRow .gT{display:flex;justify-content:space-between;gap:10px}.goalRow .gT i{font-style:normal;color:var(--accent);font-weight:700}
+.gBar{display:block;height:9px;border-radius:9px;background:#ece3d2;overflow:hidden;margin-top:7px}.gBar i{display:block;height:100%;border-radius:9px;background:var(--accent)}
+.gQ{display:flex;align-items:center;gap:8px;padding:9px 12px;margin:0 0 8px;border:2px solid var(--line);border-radius:12px;background:#fff}.gQ.now{border-color:var(--accent);background:#e3f1f1}
+.gQ .gN{flex:1;min-width:0;line-height:1.35}.gQ .gN small{display:block;font-size:14px;color:var(--muted)}
+.gQ button{width:44px;height:44px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:22px;line-height:1}.gQ button:disabled{opacity:.35}.gQ .gV{min-width:42px;text-align:center;font-size:21px}
 #setCard{margin-top:12px}#setCard .setH,#phCard .setH{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 8px}#setCard .setH b,#phCard .setH b{font-size:21px}
 .setTiles{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
 .sTile{font:inherit;font-family:var(--kai);font-size:27px;line-height:1.1;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:10px;padding:7px 9px 5px;min-width:52px;min-height:52px;text-align:center}
@@ -685,7 +692,7 @@ html:lang(en) #home #startMain {
   letter-spacing: 0;
   overflow-wrap: break-word;
 }
-#home .band h1:lang(en), body.en #home .band h1 {font-size: clamp(22px, 6.4vw, 28px); white-space: nowrap}
+#home .band h1:lang(en), body.en #home .band h1 {font-size: clamp(18px, 5.6vw, 28px); white-space: nowrap}
 
 #home .band .rainbow {
   position: absolute;
@@ -1190,6 +1197,13 @@ html:lang(en) #home #startMain {
   <div class="dock"><button class="btn primary" id="setDone"></button></div>
 </section>
 
+<section id="goalScr" class="screen">
+  <div class="top"><button class="btn small" id="goalBack"></button><h1 style="flex:1;margin:0 0 0 10px;font-size:24px" id="goalTitle"></h1></div>
+  <div class="seg pool" style="margin-top:12px"><button data-p="zi" class="on">认字</button><button data-p="ci">认词</button></div>
+  <p class="setNote" id="goalHint"></p>
+  <div id="goalList"></div>
+</section>
+
 <section id="pickScr" class="screen">
   <div class="top"><button class="btn small" id="pkBack">← 回去</button><h1 style="flex:1;margin:0 0 0 10px;font-size:24px" id="pkTitle">选主题</h1></div>
     <div class="seg" id="byPick"><button data-by="th" class="on">按主题</button><button data-by="lv">按清单</button></div>
@@ -1558,16 +1572,16 @@ const addAnswer = (c, ok, manual) => { const t = stamp(); change(c, r => ({...r,
 let store = null, loaded = false, waiting = false;
 /* practice sets, one each for zi / ci / en, plus lv = levels a parent has changed. Kept word by word: the newest change to a word wins,
    so two phones can edit at once. s: 1 in the set, 2 saved for later, 0 taken out (for lv: the level) */
-const SETK = ['zi','ci','en','lv','ph'], SETS_AT = LOCAL + '-sets', SETS = {};
-const setIn = (k, list) => { let ch = false; (Array.isArray(list) ? list : []).forEach(e => { const c = e?.c, s = +e?.s, t = +e?.t; if (typeof c !== 'string' || !c || len(c) > 24 || !Number.isInteger(s) || s < 0 || s > 9 || !Number.isFinite(t)) return;
-  const o = SETS[k].items[c]; if (!o || t > o.t){ SETS[k].items[c] = {s, t}; ch = true; } if (k !== 'lv' && k !== 'ph') reg(c); }); return ch; };
+const SETK = ['zi','ci','en','lv','ph','goal'], wordSet = k => k === 'zi' || k === 'ci' || k === 'en', SETS_AT = LOCAL + '-sets', SETS = {};
+const setIn = (k, list) => { let ch = false; (Array.isArray(list) ? list : []).forEach(e => { const c = e?.c, s = +e?.s, t = +e?.t; if (typeof c !== 'string' || !c || len(c) > 24 || !Number.isInteger(s) || s < 0 || s > (k === 'goal' ? 500 : 9) || !Number.isFinite(t)) return;
+  const o = SETS[k].items[c]; if (!o || t > o.t){ SETS[k].items[c] = {s, t}; ch = true; } if (wordSet(k)) reg(c); }); return ch; };
 const setList = k => Object.entries(SETS[k].items).map(([c, v]) => ({c, s:v.s, t:v.t}));
 const reg = c => INFO[c] || (INFO[c] = {c, lv:0, own:true});      // a parent's own word
 const setLocal = () => writeJSON(SETS_AT, Object.fromEntries(SETK.map(k => [k, setList(k)])));
 SETK.forEach(k => SETS[k] = {items:{}});
 try { const o = JSON.parse(localStorage.getItem(SETS_AT)) || {}; SETK.forEach(k => setIn(k, o[k])); } catch(e){}
 const setDirty = new Set(SETK);                                 // checked against Claude once at the start
-function putWord(k, c, s){ if (k !== 'lv' && k !== 'ph') reg(c); SETS[k].items[c] = {s, t:stamp()}; setLocal(); setDirty.add(k); pushSet(k); }
+function putWord(k, c, s){ if (wordSet(k)) reg(c); SETS[k].items[c] = {s, t:stamp()}; setLocal(); setDirty.add(k); pushSet(k); }
 function pushSet(k){
   if (!store || !loaded) return;
   const id = 'set-' + k;
@@ -1685,7 +1699,7 @@ const savePrefs = () => writeJSON(PREFS, prefs);
 
 let selected = new Set((prefs.levels || []).filter(id => id > 6)), mode = prefs.mode, S = null, screen = 'home';
 function show(id){ screen = id; document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); window.scrollTo(0,0); }
-function refresh(){ if (screen === 'home' || screen === 'pickScr') renderHome(); else if (screen === 'results') renderResults(); else if (screen === 'setScr') renderSetScr(); }
+function refresh(){ if (screen === 'home' || screen === 'pickScr') renderHome(); else if (screen === 'results') renderResults(); else if (screen === 'setScr') renderSetScr(); else if (screen === 'goalScr') renderGoals(); }
 const shuffle = a => { for (let i=a.length-1;i>0;i--){ const j=Math.random()*(i+1)|0; [a[i],a[j]]=[a[j],a[i]]; } return a; };
 const uniq = a => { const seen = new Set(); return a.filter(x => !seen.has(x.c) && seen.add(x.c)); };   // English lists share some words
 const letters = w => w.replace(/[^a-z]/gi, '').length;
@@ -1992,6 +2006,37 @@ function buildSet(items = shuffle(inSet())){
   const easy = m.filter(x => knows(x.c)), learn = m.filter(x => !knows(x.c)), nL = Math.min(learn.length, Math.max(3, ROUND_N - easy.length));
   return arrange(learn.slice(0, nL), easy.slice(0, ROUND_N - nL));
 }
+/* ---- goals by quarter: how many words become "learned" (read on 3 different days) in each quarter. Starting numbers are our estimate, by age ---- */
+const GOAL0 = 2027 * 4;            // the first goal is Jan-Mar 2027; words learned before then count towards it
+const GOALS = {zi:[[10,10,10,10],[15,20,20,25],[25,30,30,35],[35,40,40,45],[45,50,50,55]], ci:[[5,5,5,5],[10,10,15,15],[15,20,20,25],[25,25,30,30],[30,35,35,40]], en:[[5,5,10,10],[10,15,15,20],[20,25,25,30],[30,35,35,40],[40,45,45,50]]};   // age 3 or under, 4, 5, 6, 7 and up
+const qNow = (t = Date.now()) => { const d = new Date(t); return Math.max(GOAL0, d.getFullYear() * 4 + Math.floor(d.getMonth() / 3)); };
+const ageIn = y => PROFILE?.by ? y - PROFILE.by - (PROFILE.bm > 6 ? 1 : 0) : Math.min(9, ageNow() === 9 ? 3 : ageNow()) + 4 + y - Math.floor(qNow() / 4);   // age for most of that year
+const goalOf = q => SETS.goal.items[`${pool}:${q}`]?.s ?? GOALS[pool][Math.max(0, Math.min(4, ageIn(Math.floor(q / 4)) - 3))][q % 4];
+const poolOf = c => c.includes(':') || /^[A-Z]$/.test(c) && c !== 'I' ? '' : /[a-z]/i.test(c) ? 'en' : len(c) === 1 ? 'zi' : 'ci';
+const learnedAt = c => { const seen = new Set(); let n = 0; for (const [t, o] of R[c]?.h || []){ const d = dayOf(t); if (seen.has(d)) continue; seen.add(d); if (o && ++n === NEED) return t; } return 0; };
+const learnedBy = () => { const m = {}; for (const c in R) if (poolOf(c) === pool && secure(c)){ const q = qNow(learnedAt(c)); m[q] = (m[q] || 0) + 1; } return m; };
+const qName = q => L(['1–3月','4–6月','7–9月','10–12月'][q % 4], ['Jan–Mar','Apr–Jun','Jul–Sep','Oct–Dec'][q % 4]);
+const gBar = (n, g) => `<span class="gBar"><i style="width:${Math.min(100, n / g * 100)}%"></i></span>`;
+function goalRow(){ const q = qNow(), n = learnedBy()[q] || 0, g = goalOf(q);
+  return `<button type="button" class="goalRow" data-a="goal"><span class="gT"><b>${L(`${qName(q)}的目标`, `${qName(q)} goal`)}</b><i>${n >= g ? '✓ ' : ''}${L(`学会 ${n} / ${g}`, `${n} of ${g} learned`)} ›</i></span>${gBar(n, g)}</button>`; }
+function openGoals(){ show('goalScr'); renderGoals(); }
+function renderGoals(){
+  const now = qNow(), y0 = Math.floor(now / 4), done = learnedBy();
+  $('goalBack').textContent = L('← 回去','← Back'); $('goalTitle').textContent = L('每季目标','Goals by quarter');
+  $('goalHint').textContent = L(`每季新学会多少个${pool === 'zi' ? '字' : '词'}。在 ${NEED} 个不同的日子读对，就算学会。数目是按年龄估的，不是官方标准，按 − 和 + 可以改。`, `New words to learn each quarter. A word is learned once read on ${NEED} different days. The numbers are our estimate by age, not an official standard. Change them with − and +.`);
+  $('goalList').innerHTML = [0,1,2].map(i => { const y = y0 + i, qs = [0,1,2,3].map(k => y * 4 + k), a = ageIn(y);
+    return `<h2>${y}${a > 0 ? L(` · ${a} 岁`, ` · age ${a}`) : ''} <span class="legend">${L(`全年 ${unit(qs.reduce((t, q) => t + goalOf(q), 0))}`, `${unit(qs.reduce((t, q) => t + goalOf(q), 0))} in the year`)}</span></h2>` + qs.map(q => { const g = goalOf(q), n = done[q] || 0, past = q < now;
+      return `<div class="gQ${q === now ? ' now' : ''}"><div class="gN"><b>${qName(q)}</b>${q <= now ? `<small>${n >= g ? '✓ ' : ''}${L(`学会了 ${n}`, `${n} learned`)}</small>${gBar(n, g)}` : ''}</div>
+        <button type="button" data-q="${q}" data-d="-5" aria-label="${L('减少','Fewer')}"${past || g <= 5 ? ' disabled' : ''}>−</button><b class="gV">${g}</b><button type="button" data-q="${q}" data-d="5" aria-label="${L('增加','More')}"${past || g >= 300 ? ' disabled' : ''}>+</button></div>`; }).join(''); }).join('');
+}
+$('goalList').onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; const q = +b.dataset.q, d = b.dataset.d; putWord('goal', `${pool}:${q}`, Math.max(5, Math.min(300, goalOf(q) + +d))); sfx('tap'); renderGoals(); $('goalList').querySelector(`[data-q="${q}"][data-d="${d}"]`)?.focus({preventScroll:true}); };
+$('goalBack').onclick = () => { view = 'set'; show('home'); renderHome(); };
+/* flashcards first, then the same cards as a quiz. Works straight from the suggested words too */
+function flashSet(){
+  if (waiting) return; fromPick = false; const s = setState();
+  if (s === 'none' || (s === 'done' && !again)){ if (!nextUp().length){ openSet(); return; } fillSet(); }
+  const q = buildSet(); if (q.length){ sfx('tap'); openFlash(q); F.set = true; }
+}
 function startSet(){
   if (waiting) return;
   const s = setState();
@@ -2002,7 +2047,7 @@ const sTile = (x, cls = '', d = true) => `<button type="button" class="sTile ${c
 function renderSetCard(){
   if (view === 'ph' && !(PHON && isEN())) view = 'set';
   const on = setOn(), ph = phOn();
-  document.querySelectorAll('#scopeSeg button').forEach(b => { const v = b.dataset.v; b.classList.toggle('on', v === view); b.hidden = v === 'ph' && !(PHON && isEN()); b.textContent = v === 'set' ? L('这组练习','Practice set') : v === 'ph' ? 'Phonics' : L('自由选','Free choice'); });
+  document.querySelectorAll('#scopeSeg button').forEach(b => { const v = b.dataset.v; b.classList.toggle('on', v === view); b.setAttribute('aria-pressed', v === view); b.hidden = v === 'ph' && !(PHON && isEN()); b.textContent = v === 'set' ? L('这组练习','Practice set') : v === 'ph' ? 'Phonics' : L('自由选','Free choice'); });
   ['askT','size','topicBtn','quickTh'].forEach(id => $(id).hidden = on || ph); document.querySelector('.adjRow').hidden = on || ph; $('phCard').hidden = !ph; if (ph) renderPh(); $('setCard').hidden = !on;
   if (!on) return;
   const s = setState(), m = inSet(), edit = `<button class="linkbtn" data-a="edit">${s === 'on' ? L('改这一组','Edit set') : L('自己选','Choose my own')}</button>`;
@@ -2018,22 +2063,22 @@ function renderSetCard(){
   } else {
     const nx = nextUp();
     h = `<div class="setH"><b>${s === 'done' ? L('这一组学完啦！下一组：','Set finished! Next set:') : L('先圈定一小组，只练这些','Start with a small set')}</b></div>
-      <div class="setTiles">${nx.map(x => sTile(x, '', false)).join('')}</div><p class="setNote">${L(`建议的字词（${lvName(ageNow() === 9 ? 0 : ageNow())}）。点下面的按钮就用这一组，之后随时可以改。`, `Suggested words (${lvName(ageNow() === 9 ? 0 : ageNow()).toLowerCase()}). Tap the button below to use them. You can change them any time.`)}</p>${edit}`
+      <div class="setTiles">${nx.map(x => sTile(x, '', false)).join('')}</div><p class="setNote">${L(`建议的字词（${lvName(ageNow() === 9 ? 0 : ageNow())}）。随时可以改。${nx.length} 个都学会了，下一组会出现在这里。`, `Suggested words (${lvName(ageNow() === 9 ? 0 : ageNow()).toLowerCase()}). You can change them any time. Once all ${nx.length} are learned, the next set appears here.`)}</p>${edit}`
       + (s === 'done' ? ` <button class="linkbtn" data-a="again" style="margin-left:14px">${L('再练这一组','Practise this set again')}</button>` : '');
   }
-  $('setCard').innerHTML = h;
+  $('setCard').innerHTML = (waiting ? '' : goalRow()) + h;
 }
 function dockSet(){
   const s = setState(), Lv = setLive(), ready = s === 'on' || (s === 'done' && again), nx = ready ? 0 : nextUp().length;
   $('pkStart').disabled = true;
-  $('freshBtn').hidden = !Lv; $('flashBtn').hidden = waiting || !ready; $('flashMain').textContent = L('📖 一起学闪卡', '📖 Learn with flashcards');
+  $('freshBtn').hidden = !Lv; $('flashBtn').hidden = waiting || !(ready || nx); $('flashMain').textContent = L('📖 先看闪卡，再测一测', '📖 Flashcards, then quiz');
   $('startBtn').disabled = waiting; $('startSub').textContent = '';
   $('startMain').textContent = waiting ? L('正在读取…','Loading…') : Lv ? L(`▶ 继续（还剩 ${Lv.q.length - Lv.i} 张）`, `▶ Carry on (${Lv.q.length - Lv.i} left)`)
     : ready ? T('start')(Math.min(ROUND_N, inSet().length)) : !nx ? L('自己选','Choose words') : L(`就练这 ${unit(nx)}`, `Use these ${unit(nx)}`);
 }
 $('scopeSeg').onclick = e => { const b = e.target.closest('button'); if (!b) return; view = b.dataset.v; sfx('tap'); $('msg').textContent = ''; renderHome(); };
 $('setCard').onclick = e => { const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a; sfx('tap');
-  if (a === 'later'){ putWord(pool, b.dataset.c, 2); renderHome(); } else if (a === 'again'){ again = true; renderHome(); } else openSet(a ? null : b.dataset.c); };
+  if (a === 'later'){ putWord(pool, b.dataset.c, 2); renderHome(); } else if (a === 'again'){ again = true; renderHome(); } else if (a === 'goal') openGoals(); else openSet(a ? null : b.dataset.c); };
 function openSet(c){ edSel = c && SETS[pool].items[c]?.s === 1 ? c : null; edLv = ageNow() === 9 ? 0 : ageNow(); edTh = ''; $('ownMsg').textContent = ''; $('ownIn').value = ''; show('setScr'); renderSetScr(); }
 function renderSetScr(){
   if (isEN() && !LVS().includes(edLv)) edLv = 0;
@@ -2322,7 +2367,7 @@ function renderFlash(){
     $('flashProg').textContent = '';
     st0.innerHTML = `<div class="card flashEnd"><div class="in"><div class="endT">${L('一起学完啦！','All done together!')}</div>
       <p class="endS">${L(`看了 ${F.q.length} 张卡`, `You looked at ${F.q.length} card${F.q.length===1?'':'s'}`)}</p>
-      <button class="btn primary" id="flashTest">${L(`现在测测这 ${F.q.length} 张卡`, `Test these ${F.q.length} cards`)}</button>
+      <button class="btn primary" id="flashTest">${L(`▶ 现在测测这 ${F.q.length} 张卡`, `▶ Quiz: these ${F.q.length} cards`)}</button>
       <button class="btn" id="flashDone">${L('今天到这里','That’s it for today')}</button></div></div>`;
     $('flashTest').onclick = () => startSession(newFirst(F.q), F.set ? 'set' : mode);
     $('flashDone').onclick = () => $('flashQuit').onclick();
@@ -2439,7 +2484,7 @@ function renderFlashPick(){
   });
   $('fpList').innerHTML = h + (open ? '</div>' : '');
 }
-$('flashBtn').onclick = () => { if (phOn()){ fromPick = false; startCheck(); return; } if (setOn()){ fromPick = false; const q = buildSet(); if (q.length){ openFlash(q); F.set = true; } return; } fpTheme = null; fpSong = null; fromPick = false; show('flashPick'); renderFlashPick(); };
+$('flashBtn').onclick = () => { if (phOn()){ fromPick = false; startCheck(); return; } if (setOn()){ flashSet(); return; } fpTheme = null; fpSong = null; fromPick = false; show('flashPick'); renderFlashPick(); };
 $('fpBack').onclick = () => { if (fpSong){ fpSong = null; window.__editLyr = false; renderFlashPick(); setTimeout(() => window.scrollTo(0, fpScroll), 0); return; } if (fpTheme){ fpTheme = null; renderFlashPick(); window.scrollTo(0, 0); return; } show('home'); renderHome(); };
 $('fpNow').onclick = startFlash;
 $('fpList').onclick = e => { const b = e.target.closest('button'); if (!b) return;
