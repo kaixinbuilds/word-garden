@@ -424,7 +424,7 @@ details.panel li{margin:6px 0}
 .quickTh button{flex:none;border:2px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:17px;padding:6px 13px;min-height:44px;white-space:nowrap}
 .quickTh button[aria-pressed=true]{border-color:var(--accent);background:#e3f1f1;color:var(--accent);font-weight:700}
 .scope{margin:0 0 12px!important}
-#setCard{margin-top:12px}#setCard .setH{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 8px}#setCard .setH b{font-size:21px}
+#setCard{margin-top:12px}#setCard .setH,#phCard .setH{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 8px}#setCard .setH b,#phCard .setH b{font-size:21px}
 .setTiles{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
 .sTile{font:inherit;font-family:var(--kai);font-size:27px;line-height:1.1;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:10px;padding:7px 9px 5px;min-width:52px;min-height:52px;text-align:center}
 .sTile small{display:block;font:700 11px/1.3 sans-serif;letter-spacing:2px;color:var(--accent);margin-top:3px}
@@ -433,6 +433,19 @@ html:lang(en) .sTile{font-size:21px}
 .setNote{font-size:15px;color:var(--muted);margin:6px 0 0;line-height:1.5}
 .setAct{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.ownRow{display:flex;gap:8px}.ownRow input{flex:1;min-width:0;font:inherit;font-size:17px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
 .seg.ages{display:grid!important;grid-template-columns:repeat(5,1fr)}html:lang(en) .seg.ages{grid-template-columns:repeat(4,1fr)}
+#phCard{margin-top:12px}.phV{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 0 10px}
+.phV button{font:inherit;font-size:26px;line-height:1.1;font-weight:700;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);min-height:62px;padding:6px 2px}.phV button small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:3px}
+.phV button.on{border-color:var(--accent);background:#e3f1f1}.phV button.shut{border-style:dashed;color:var(--muted)}
+.phS{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.phS button{font:inherit;color:var(--ink);min-width:44px;height:44px;padding:0 5px;border:2px solid var(--line);border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:19px}.phS .y{background:var(--okbg);border-color:#9CC4A8}.phS .n{background:var(--nobg);border-color:#E3B4A6}
+.sTile.off{opacity:.42}span.sTile{display:inline-block}
+#blCard{background:#fff;border-radius:8px;box-shadow:4px 5px 0 rgb(69 58 39 / .12);margin:22px 0 16px;padding:22px 12px;min-height:46vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center}
+#blPad{touch-action:none;user-select:none;-webkit-user-select:none;width:100%;padding:12px 0 6px;cursor:pointer}
+.blL{display:flex;justify-content:center;gap:16px;transition:gap .45s ease}.blL.joined{gap:0}
+.blL button{font:inherit;font-size:min(23vw,104px);line-height:1.15;color:var(--ink);background:#fbf5e8;border:0;border-radius:14px;padding:4px 10px 12px;min-width:min(21vw,94px);transition:background .2s,padding .45s,min-width .45s;touch-action:none}
+.blL button.lit{background:#ffe9a8}.blL.joined button{background:transparent;padding-left:1px;padding-right:1px;min-width:0}
+.blT{position:relative;height:12px;border-radius:9px;background:#efe6d3;margin:26px 18px 6px}.blT i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:9px;background:var(--teal)}.blT b{position:absolute;top:50%;left:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px}
+#blCard img{width:min(56vw,230px);height:min(30vh,210px);object-fit:contain}
+#blHint{text-align:center;min-height:44px}
 #dLv{font:inherit;font-size:16px;padding:6px 8px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:44px}
 .pkBar{display:flex;align-items:center;gap:8px;margin:10px 0 0}.pkBar h2{flex:1;margin:0}.pkBar .btn:disabled{opacity:.45}
 #pkHint{margin:6px 0 14px}#pickScr{padding-bottom:calc(120px + env(safe-area-inset-bottom))}#pickScr #byPick{margin:4px 0 10px}#pickScr .dock .btn{width:100%}
@@ -1071,10 +1084,11 @@ html:lang(en) #home #startMain {
 </header>
 
   <div class="polaroid ready">
-    <div class="asknest"><img class="hbf" src="assets/pics/butterfly.webp" alt=""><img class="hfl" src="assets/pics/flower.webp" alt=""></div><div class="seg scope" id="scopeSeg"><button data-v="set"></button><button data-v="free"></button></div><p class="rtitle" id="askT">今天一起看几张卡？</p>
+    <div class="asknest"><img class="hbf" src="assets/pics/butterfly.webp" alt=""><img class="hfl" src="assets/pics/flower.webp" alt=""></div><div class="seg scope" id="scopeSeg"><button data-v="set"></button><button data-v="free"></button><button data-v="ph" hidden></button></div><p class="rtitle" id="askT">今天一起看几张卡？</p>
     <div class="seg" id="size"><button data-n="5">5 张</button><button data-n="10">10 张</button><button data-n="15" class="on">15 张</button><button data-n="20">20 张</button></div>
     <div class="seg pool"><button data-p="zi" class="on">认字</button><button data-p="ci">认词</button></div>
     <div id="setCard"></div>
+    <div id="phCard" hidden></div>
     <button type="button" class="topicBtn" id="topicBtn"><b id="topicK">选主题</b><span id="topicV"></span><i aria-hidden="true">›</i></button>
     <div class="quickTh" id="quickTh"></div>
     <p class="note" id="modeNote"></p>
@@ -1148,6 +1162,14 @@ html:lang(en) #home #startMain {
     <button class="act ok" id="okBtn">认得 →</button>
   </div>
   <p class="hint" id="testHint">听{{ZH}}读：读对了向右，还在学向左</p>
+</section>
+
+<section id="blend" class="screen">
+  <div class="top"><button class="btn small" id="blQuit">End early</button><div id="blProg" style="flex:1;text-align:center"></div></div>
+  <div id="blCard"></div>
+  <p class="note" id="blHint"></p>
+  <div class="actions" id="blAct"><button class="act no" id="blNo">Not yet</button><button class="act ok" id="blOk">Read it</button></div>
+  <div class="row"><button class="btn primary" id="blNext" hidden>Next</button></div>
 </section>
 
 <section id="setScr" class="screen">
@@ -1410,6 +1432,7 @@ const POOLS = {zi:'认字', ci:'认词', en:'English'};
 const isEN = () => pool === 'en';
 const langDecks = () => DECKS.filter(d => d.lang === (isEN() ? 'en' : 'zh') && (ABC || d.id !== 100));
 const pickDecks = () => langDecks().filter(d => !d.base);
+const PHON = false;   // phonics (English)
 const ABC = true;
 const TX = {   // child-facing text in each language (parent settings stay in Chinese)
   zh:{kicker:'识字 · 认词', title:'{{ZH}}的识字小册', ask:'今天一起看几张卡？', c1:'识字量（个字）', c2:'识词量（个词）', lang:'English ▸',
@@ -1535,16 +1558,16 @@ const addAnswer = (c, ok, manual) => { const t = stamp(); change(c, r => ({...r,
 let store = null, loaded = false, waiting = false;
 /* practice sets, one each for zi / ci / en, plus lv = levels a parent has changed. Kept word by word: the newest change to a word wins,
    so two phones can edit at once. s: 1 in the set, 2 saved for later, 0 taken out (for lv: the level) */
-const SETK = ['zi','ci','en','lv'], SETS_AT = LOCAL + '-sets', SETS = {};
+const SETK = ['zi','ci','en','lv','ph'], SETS_AT = LOCAL + '-sets', SETS = {};
 const setIn = (k, list) => { let ch = false; (Array.isArray(list) ? list : []).forEach(e => { const c = e?.c, s = +e?.s, t = +e?.t; if (typeof c !== 'string' || !c || len(c) > 24 || !Number.isInteger(s) || s < 0 || s > 9 || !Number.isFinite(t)) return;
-  const o = SETS[k].items[c]; if (!o || t > o.t){ SETS[k].items[c] = {s, t}; ch = true; } if (k !== 'lv') reg(c); }); return ch; };
+  const o = SETS[k].items[c]; if (!o || t > o.t){ SETS[k].items[c] = {s, t}; ch = true; } if (k !== 'lv' && k !== 'ph') reg(c); }); return ch; };
 const setList = k => Object.entries(SETS[k].items).map(([c, v]) => ({c, s:v.s, t:v.t}));
 const reg = c => INFO[c] || (INFO[c] = {c, lv:0, own:true});      // a parent's own word
 const setLocal = () => writeJSON(SETS_AT, Object.fromEntries(SETK.map(k => [k, setList(k)])));
 SETK.forEach(k => SETS[k] = {items:{}});
 try { const o = JSON.parse(localStorage.getItem(SETS_AT)) || {}; SETK.forEach(k => setIn(k, o[k])); } catch(e){}
 const setDirty = new Set(SETK);                                 // checked against Claude once at the start
-function putWord(k, c, s){ if (k !== 'lv') reg(c); SETS[k].items[c] = {s, t:stamp()}; setLocal(); setDirty.add(k); pushSet(k); }
+function putWord(k, c, s){ if (k !== 'lv' && k !== 'ph') reg(c); SETS[k].items[c] = {s, t:stamp()}; setLocal(); setDirty.add(k); pushSet(k); }
 function pushSet(k){
   if (!store || !loaded) return;
   const id = 'set-' + k;
@@ -1775,10 +1798,10 @@ let showAllSess = false;
 const WEEK = '日一二三四五六';
 function sessLine(x){
   const d = new Date(+x.start), p = v => String(v).padStart(2,'0');
-  const ok = x.items.filter(i => i[1]).map(i => i[0]), no = x.items.filter(i => !i[1]).map(i => i[0]);
+  const ok = x.items.filter(i => i[1]).map(i => face(i[0])), no = x.items.filter(i => !i[1]).map(i => face(i[0]));
   const tm = `${p(d.getHours())}:${p(d.getMinutes())}`;
   return `<li><span class="when">${L(`${d.getMonth()+1}月${d.getDate()}日 周${WEEK[d.getDay()]} ${tm}`, `${WKE[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]} ${tm}`)}</span>
-    <span class="sc">${L(`${POOLS[x.pool] || ''} · 认得 ${ok.length} / ${x.items.length}`, `Read ${ok.length} / ${x.items.length}`)}</span>
+    <span class="sc">${L(`${POOLS[x.pool] || ''} · 认得 ${ok.length} / ${x.items.length}`, `${x.mode === 'ph' ? 'Sounds' : x.mode === 'bl' ? 'Blending' : 'Read'} ${ok.length} / ${x.items.length}`)}</span>
     ${no.length ? `<div class="miss">${L('还在学：','Not yet: ')}${no.map(c => `<b>${esc(c)}</b>`).join('')}</div>` : `<div class="miss">${L('全部认得 🎉','Read them all! 🎉')}</div>`}
     ${ok.length ? `<div class="hit">${L('认得：','Read: ')}${ok.map(c => `<b>${esc(c)}</b>`).join('')}</div>` : ''}</li>`;
 }
@@ -1834,6 +1857,7 @@ function renderHome(){
   }
   for (const k in tot) tot[k] = 0; allItems().forEach(x => tot[st(x.c)]++);
   $('tStar').textContent = tot.star; $('tOk').textContent = tot.ok; $('tNo').textContent = tot.no; $('tNew').textContent = tot.new;
+  if (view === 'ph' && !(PHON && isEN())) view = 'set';
   renderNote(); renderSetCard();
 }
 const MODES_ZH = {survey:'快速摸底', smart:'今日练习', all:'全部', wrong:'还在学的', new:'只看没测过的'};
@@ -1841,7 +1865,8 @@ const MODES_EN = {survey:'Quick survey', smart:'Daily review', all:'All cards', 
 const MODES = new Proxy({}, {get:(_, k) => (isEN() ? MODES_EN : MODES_ZH)[k]});
 /* resume an unfinished round after a reload or a dropped connection */
 const LIVE = LOCAL + '-live';
-const saveLive = () => { if (S && S.i < S.q.length) writeJSON(LIVE, {q:S.q.map(x => x.c), i:S.i, log:S.log, t0:S.t0, pool:S.pool, mode:S.mode, at:Date.now()}); };
+const isPh = m => m === 'ph' || m === 'bl';
+const saveLive = () => { if (S && !isPh(S.mode) && S.i < S.q.length) writeJSON(LIVE, {q:S.q.map(x => x.c), i:S.i, log:S.log, t0:S.t0, pool:S.pool, mode:S.mode, at:Date.now()}); };
 const clearLive = () => { try { localStorage.removeItem(LIVE); } catch(e){} };
 function readLive(){
   try { const L = JSON.parse(localStorage.getItem(LIVE));
@@ -1850,6 +1875,7 @@ function readLive(){
 }
 function renderDock(n, lv){
   if (setOn()){ dockSet(); return; }
+  if (phOn()){ dockPh(); return; }
   $('startBtn').disabled = false;
   const Lv = freeLive();
   $('pkStart').textContent = n ? T('start')(n) : picked() ? L('这一组没有要练的卡','Nothing to practise in this set') : L('先选一个','Pick one first'); $('pkStart').disabled = !n;
@@ -1942,6 +1968,7 @@ const SET_N = 10, ROUND_N = 5, NEED = 3;
 const setOn = () => view === 'set';
 const setLive = () => { const l = readLive(); return l && l.mode === 'set' && l.pool === pool ? l : null; };
 const freeLive = () => { const l = readLive(); return l && l.mode !== 'set' ? l : null; };
+const face = c => c === 'ph:q' ? 'qu' : c.replace(/^(ph|bl):/, '');   // phonics records are kept apart from the word cards
 const inSet = (s = 1, k = pool) => Object.entries(SETS[k].items).filter(([, v]) => v.s === s).sort((a, b) => a[1].t - b[1].t).map(([c]) => reg(c));
 const firstByDay = c => { const d = {}; (R[c]?.h || []).forEach(([t, o]) => { const k = dayOf(t); if (!(k in d)) d[k] = o; }); return d; };   // only the first answer of a day counts
 const okDays = c => Object.values(firstByDay(c)).filter(Boolean).length;
@@ -1958,10 +1985,10 @@ function suggest(n, age = ageNow()){       // not learned yet, at the chosen age
 const nextUp = () => suggest(SET_N - inSet().filter(x => !secure(x.c)).length);
 function fillSet(age){ const add = suggest(SET_N - inSet().filter(x => !secure(x.c)).length, age); inSet().filter(x => secure(x.c)).forEach(x => putWord(pool, x.c, 0)); add.forEach(x => putWord(pool, x.c, 1)); again = false; }
 /* a round: up to 5 cards, all from the set. About 3 to learn, 2 they can read; words already read today wait their turn */
-function buildSet(){
+function buildSet(items = shuffle(inSet())){
   const t = today(), rank = x => { const d = firstByDay(x.c)[t]; return d === undefined ? 0 : d ? 2 : 1; };
   const at = x => { const h = R[x.c]?.h || []; return h.length ? h[h.length - 1][0] : 0; };
-  const m = shuffle(inSet()).sort((a, b) => rank(a) - rank(b) || secure(a.c) - secure(b.c) || at(a) - at(b));
+  const m = items.slice().sort((a, b) => rank(a) - rank(b) || secure(a.c) - secure(b.c) || at(a) - at(b));
   const easy = m.filter(x => knows(x.c)), learn = m.filter(x => !knows(x.c)), nL = Math.min(learn.length, Math.max(3, ROUND_N - easy.length));
   return arrange(learn.slice(0, nL), easy.slice(0, ROUND_N - nL));
 }
@@ -1973,9 +2000,10 @@ function startSet(){
 }
 const sTile = (x, cls = '', d = true) => `<button type="button" class="sTile ${cls}" data-c="${esc(x.c)}">${esc(x.c)}${d ? `<small aria-label="${L('读对的天数','Days read')}: ${Math.min(NEED, okDays(x.c))} / ${NEED}">${dots(x.c)}</small>` : ''}</button>`;
 function renderSetCard(){
-  const on = setOn();
-  document.querySelectorAll('#scopeSeg button').forEach(b => { b.classList.toggle('on', b.dataset.v === view); b.textContent = b.dataset.v === 'set' ? L('这组练习','Practice set') : L('自由选','Free choice'); });
-  ['askT','size','topicBtn','quickTh'].forEach(id => $(id).hidden = on); document.querySelector('.adjRow').hidden = on; $('setCard').hidden = !on;
+  if (view === 'ph' && !(PHON && isEN())) view = 'set';
+  const on = setOn(), ph = phOn();
+  document.querySelectorAll('#scopeSeg button').forEach(b => { const v = b.dataset.v; b.classList.toggle('on', v === view); b.hidden = v === 'ph' && !(PHON && isEN()); b.textContent = v === 'set' ? L('这组练习','Practice set') : v === 'ph' ? 'Phonics' : L('自由选','Free choice'); });
+  ['askT','size','topicBtn','quickTh'].forEach(id => $(id).hidden = on || ph); document.querySelector('.adjRow').hidden = on || ph; $('phCard').hidden = !ph; if (ph) renderPh(); $('setCard').hidden = !on;
   if (!on) return;
   const s = setState(), m = inSet(), edit = `<button class="linkbtn" data-a="edit">${s === 'on' ? L('改这一组','Edit set') : L('自己选','Choose my own')}</button>`;
   let h;
@@ -2052,6 +2080,92 @@ $('ownForm').onsubmit = e => { e.preventDefault();
 $('dLv').onchange = e => { putWord('lv', cur, +e.target.value); };
 $('dSet').onclick = () => { putWord(pool, cur, SETS[pool].items[cur]?.s === 1 ? 0 : 1); if (setLive()) clearLive(); openDetail(cur); };
 
+/* ---------- phonics, stage 1: one main sound per letter, then short-vowel words ----------
+   Every word is hand-checked: each letter says its main sound. Left out on purpose: car, ball, was, put, son, cow, his, has (other sounds), and grass, bath (accent). */
+const phOn = () => view === 'ph' && PHON && isEN();
+const PH_ORDER = [...'satpinmdgockeurhbfljvwxyzq'];
+const PH_AS = {a:'apple',b:'ball',c:'cat',d:'dog',e:'egg',f:'fish',g:'goat',h:'hat',i:'ink',j:'jam',k:'kite',l:'lion',m:'moon',n:'nose',o:'orange',p:'pig',q:'queen',r:'rabbit',s:'sun',t:'tap',u:'umbrella',v:'van',w:'water',x:'fox',y:'yes',z:'zip'};
+const PH_W = {a:'sat tap pat nap map mat pan sad dad cat cap hat bat rat bag jam van', i:'sit tip pin tin dip dig pig big bin hit lid lip kid zip six win', o:'top pot mop dot dog hot hop pop log cot box fox jog got not',
+  e:'pet pen net ten red bed hen leg wet web jet vet yes peg', u:'sun run cup bus bug mud hug mug rug nut cut tub bun fun'};
+const PH_V = Object.keys(PH_W), PH_ALL = {};
+const SND = null;      // letter sounds made on a Mac from phonetic symbols (tools/ipa.swift, tools/mk.py); the phone's own voice would say letter names
+if (PHON){ PH_ORDER.forEach(l => reg('ph:' + l)); PH_V.forEach(v => PH_ALL[v] = PH_W[v].split(' ').map(w => reg('bl:' + w))); }
+const phHint = l => l === 'x' ? 'Ask: "What sound does it make?" Right if they say /ks/, the end of "fox". The letter name counts as not yet.' : `Ask: "What sound does it make?" Right if they say the first sound of "${PH_AS[l]}". The letter name counts as not yet.`;
+let phV = null, blIntro = false;
+const phOpen = v => v === 'a' || SETS.ph.items[v]?.s === 1;
+const phCur = () => phV || PH_V.filter(phOpen).pop();
+const phReady = x => [...x.c.slice(3)].every(l => PH_W[l] || knows('ph:' + l));      // every consonant in the word is a sound they know
+const phWords = v => PH_ALL[v].filter(phReady);
+const phCheckQ = () => { const it = PH_ORDER.map(l => INFO['ph:' + l]), t = today(), done = x => firstByDay(x.c)[t] !== undefined;
+  const a = it.filter(untested), b = it.filter(x => !untested(x) && !knows(x.c)).sort((p, q) => done(p) - done(q)), c = shuffle(it.filter(x => knows(x.c)));
+  return (a.length || b.length ? [...a, ...b] : c).slice(0, 9); };
+const phNext = () => PH_V.find(v => !phOpen(v));
+const phStepUp = () => { const n = phNext(); if (!n) return null; const p = PH_V[PH_V.indexOf(n) - 1]; return knows('ph:' + p) && PH_ALL[p].filter(x => knows(x.c)).length >= 10 ? n : null; };
+function renderPh(){
+  const v = phCur(), W = PH_ALL[v], ok = phWords(v).length, nS = PH_ORDER.filter(l => knows('ph:' + l)).length, up = phStepUp();
+  $('phCard').innerHTML = `<div class="phV">${PH_V.map(k => `<button data-v="${k}" class="${k === v ? 'on ' : ''}${phOpen(k) ? '' : 'shut'}" aria-pressed="${k === v}">${k}<small>${phOpen(k) ? `${PH_ALL[k].filter(x => knows(x.c)).length} / ${PH_ALL[k].length}` : 'not open'}</small></button>`).join('')}</div>
+    <div class="setH"><b>Short ${v}, as in ${PH_AS[v]}</b></div>
+    <div class="setTiles">${W.map(x => `<span class="sTile ${secure(x.c) ? 'done' : ''} ${phReady(x) ? '' : 'off'}">${face(x.c)}<small>${dots(x.c)}</small></span>`).join('')}</div>
+    <p class="setNote">${ok < W.length ? `Faded words have a letter sound they hasn't shown they know. The sound check adds them. ` : ''}Learned once read on ${NEED} different days.</p>
+    ${up ? `<p class="setNote">They are doing well with these. <button class="linkbtn" data-open="${up}">Open short ${up}</button></p>` : ''}
+    <div class="setH" style="margin-top:14px"><b>Letter sounds</b><span class="legend">knows ${nS} of 26</span></div>
+    <div class="phS">${PH_ORDER.map(l => `<button type="button" data-snd="${l}" aria-label="Hear the sound of ${l}" class="${untested({c:'ph:' + l}) ? '' : knows('ph:' + l) ? 'y' : 'n'}">${face('ph:' + l)}</button>`).join('')}</div><p class="setNote">Tap a letter to hear its sound.</p>`;
+}
+function dockPh(){
+  const v = phCur(), n = Math.min(ROUND_N, phWords(v).length), can = phOpen(v) && n >= 3;
+  $('pkStart').disabled = true; $('freshBtn').hidden = true; $('startBtn').disabled = waiting; $('startSub').textContent = '';
+  $('flashBtn').hidden = waiting || !can; $('flashMain').textContent = `Sound check · ${phCheckQ().length} letters`;
+  $('startMain').textContent = waiting ? 'Loading…' : !phOpen(v) ? `Open short ${v} words` : can ? `▶ Start blending · ${n} words` : `▶ Sound check · ${phCheckQ().length} letters`;
+}
+function startCheck(){ if (!waiting) startSession(phCheckQ(), 'ph'); }
+function phStart(){ if (waiting) return; const v = phCur();
+  if (!phOpen(v)){ putWord('ph', v, 1); sfx('tap'); renderHome(); return; }
+  if (phWords(v).length < 3){ startCheck(); return; }
+  startBlend(buildSet(phWords(v)), !secure('ph:' + v) && v); }
+$('phCard').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.snd){ playSnd(b.dataset.snd); return; } sfx('tap'); if (b.dataset.open){ putWord('ph', b.dataset.open, 1); phV = b.dataset.open; } else phV = b.dataset.v; renderHome(); };
+function startBlend(q, intro){ S = {q, i:0, log:[], t0:stamp(), pool, mode:'bl'}; blIntro = intro || false; warmSnd(); show('blend'); renderBlend(); }
+let sndCtx = null, sndSrc = null, sndN = 0; const sndBuf = {};
+const loadSnd = l => new Promise((ok, no) => sndCtx.decodeAudioData(Uint8Array.from(atob(SND[l === 'k' ? 'c' : l]), c => c.charCodeAt(0)).buffer, b => { sndBuf[l] = b; ok(); }, no));
+function warmSnd(){ if (!SND) return; try { if (!sndCtx) sndCtx = new (window.AudioContext || window.webkitAudioContext)(); if (sndCtx.state !== 'running') sndCtx.resume(); PH_ORDER.forEach(l => { if (!sndBuf[l]) loadSnd(l).catch(() => {}); }); } catch(e){} }
+async function playSnd(l){           // plays even when game sounds are off: the parent tapped for it
+  const d = SND?.[l === 'k' ? 'c' : l]; if (!d) return; const me = ++sndN;
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e){}
+  try { if (!sndCtx) sndCtx = new (window.AudioContext || window.webkitAudioContext)(); if (sndCtx.state !== 'running') sndCtx.resume();
+    if (!sndBuf[l]) await loadSnd(l);
+    if (me !== sndN) return; try { sndSrc?.stop(); } catch(e){}
+    sndSrc = sndCtx.createBufferSource(); sndSrc.buffer = sndBuf[l]; sndSrc.connect(sndCtx.destination); sndSrc.start(); playSnd.last = l; playSnd.n = (playSnd.n || 0) + 1; } catch(e){}
+}
+function renderBlend(){
+  if (S.i >= S.q.length){ finish(); return; }
+  $('blQuit').textContent = 'End early'; $('blAct').hidden = !!blIntro; $('blNext').hidden = !blIntro;
+  if (blIntro){ const p = picFor(PH_AS[blIntro]);
+    $('blProg').textContent = 'Warm up'; $('blHint').textContent = `Tap the letter to hear its sound. Say it together three times: the first sound of "${PH_AS[blIntro]}".`;
+    $('blCard').innerHTML = `<div class="blL"><button type="button" class="lit" data-l="${blIntro}">${blIntro}</button></div>${p ? `<img src="${picSrc(p)}" alt="">` : ''}`; return; }
+  const w = face(S.q[S.i].c);
+  $('blProg').textContent = `Word ${S.i + 1} of ${S.q.length}`;
+  $('blHint').textContent = 'Tap each letter to hear it and say its sound. Then slide along the bar to join them into a word.';
+  $('blCard').innerHTML = `<div id="blPad"><div class="blL">${[...w].map(l => `<button type="button" data-l="${l}">${l}</button>`).join('')}</div><div class="blT"><i></i><b aria-hidden="true">→</b></div></div>`;
+  const pad = $('blPad'), row = pad.querySelector('.blL'), T = pad.querySelector('.blT'), L3 = [...row.children]; let drag = false, at = -1;
+  const light = n => { if (n === at) return; at = n; L3.forEach((b, i) => b.classList.toggle('lit', i === n)); if (n >= 0) playSnd(w[n]); };
+  const move = e => { const r = T.getBoundingClientRect(), f = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+    T.querySelector('i').style.width = T.querySelector('b').style.left = f * 100 + '%'; row.classList.toggle('joined', f > .93); light(f > .93 ? L3.length : Math.min(L3.length - 1, Math.floor(f / .93 * L3.length))); if (f > .93) L3.forEach(b => b.classList.add('lit')); };
+  T.style.touchAction = 'none';
+  pad.onpointerdown = e => { const b = e.target.closest('button'); if (b){ at = -1; row.classList.remove('joined'); light(L3.indexOf(b)); return; } if (e.clientY < T.getBoundingClientRect().top - 24) return; drag = true; at = -1; try { pad.setPointerCapture(e.pointerId); } catch(err){} move(e); };
+  pad.onpointermove = e => { if (drag) move(e); };
+  pad.onpointerup = pad.onpointercancel = () => { drag = false; };
+}
+function blAnswer(ok){
+  const x = S.q[S.i]; if (!x || !$('blNext').hidden) return; const t = addAnswer(x.c, ok), w = face(x.c), p = picFor(w);
+  S.log.push({c:x.c, ok, t}); sfx(ok ? 'ok' : 'no'); buzz(ok ? 'ok' : 'no');
+  $('blCard').innerHTML = `${ok && p ? `<img src="${picSrc(p)}" alt="">` : ''}<div class="blL joined">${[...w].map(l => `<button type="button" tabindex="-1">${l}</button>`).join('')}</div><button class="btn small" data-say="${w}">🔊 Hear the word</button>`;
+  $('blHint').textContent = ok ? 'Say what helped: "You said every sound and joined them up."' : `Say it together, slowly then quickly: "${[...w].join(' … ')} … ${w}". Use the sounds, not the letter names.`;
+  $('blAct').hidden = true; $('blNext').hidden = false;
+}
+$('blCard').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.say) speak(b.dataset.say); else if (blIntro) playSnd(blIntro); };
+$('blOk').onclick = () => blAnswer(true); $('blNo').onclick = () => blAnswer(false);
+$('blNext').onclick = () => { if (blIntro) blIntro = false; else S.i++; sfx('tap'); renderBlend(); };
+$('blQuit').onclick = () => { if (S.log.length) finish(); else { show('home'); renderHome(); } };
+
 /* 快速摸底: untested cards only; seen cards fill in only when the untested ones run out */
 function buildSurvey(items, N){
   return newFirst(items).slice(0, N);
@@ -2079,6 +2193,7 @@ function arrange(hard, easy){                               // known cards first
 
 $('startBtn').onclick = () => { fromPick = false;
   unlockAudio();
+  if (phOn()){ phStart(); return; }
   if (setOn() && !setLive()){ startSet(); return; }
   const lv = setOn() ? setLive() : freeLive();
   if (lv){ setPool(lv.pool); S = {q:lv.q.map(c => INFO[c]), i:lv.i, log:lv.log, t0:lv.t0, pool:lv.pool, mode:lv.mode}; show('test'); renderCard(); return; }
@@ -2324,7 +2439,7 @@ function renderFlashPick(){
   });
   $('fpList').innerHTML = h + (open ? '</div>' : '');
 }
-$('flashBtn').onclick = () => { if (setOn()){ fromPick = false; const q = buildSet(); if (q.length){ openFlash(q); F.set = true; } return; } fpTheme = null; fpSong = null; fromPick = false; show('flashPick'); renderFlashPick(); };
+$('flashBtn').onclick = () => { if (phOn()){ fromPick = false; startCheck(); return; } if (setOn()){ fromPick = false; const q = buildSet(); if (q.length){ openFlash(q); F.set = true; } return; } fpTheme = null; fpSong = null; fromPick = false; show('flashPick'); renderFlashPick(); };
 $('fpBack').onclick = () => { if (fpSong){ fpSong = null; window.__editLyr = false; renderFlashPick(); setTimeout(() => window.scrollTo(0, fpScroll), 0); return; } if (fpTheme){ fpTheme = null; renderFlashPick(); window.scrollTo(0, 0); return; } show('home'); renderHome(); };
 $('fpNow').onclick = startFlash;
 $('fpList').onclick = e => { const b = e.target.closest('button'); if (!b) return;
@@ -2422,7 +2537,8 @@ function renderCard(){
   const st_ = $('stage'); st_.innerHTML = '';
   const {q,i} = S;
   $('prog').textContent = L(`第 ${Math.min(i+1,q.length)} / ${q.length} 张`, `Card ${Math.min(i+1,q.length)} of ${q.length}`);
-  $('testHint').textContent = q[i] && q[i].lv === 100 ? 'Ask: "What sound does it make?" Right if they say the sound, left if not yet' : T('hint');
+  $('testHint').textContent = q[i] && S.mode === 'ph' ? phHint(q[i].c.slice(3)) : q[i] && q[i].lv === 100 ? 'Ask: "What sound does it make?" Right if they say the sound, left if not yet' : T('hint');
+  $('okBtn').textContent = S.mode === 'ph' ? 'Says it →' : T('ok');
   if (!$('pfill').firstChild) $('pfill').innerHTML = BF;
   $('pfill').firstChild.style.left = Math.min(100, i/q.length*100) + '%';
   $('pathBar').setAttribute('aria-valuemax', q.length); $('pathBar').setAttribute('aria-valuenow', i);
@@ -2440,7 +2556,7 @@ function makeCard(x, back){
   const words = '';
   if (en){
     el.innerHTML = `${deck.name ? `<span class="tag">${esc(deck.name)}</span>` : ''}<span class="stamp ok">✓ Read it</span><span class="stamp no">Not yet</span>
-    <div class="in"><div class="zi enw" style="font-size:min(${Math.round(330 / (0.6 * Math.max(2, x.c.length)))}px,190px,26vh)">${esc(x.c)}</div></div>`;
+    <div class="in"><div class="zi enw" style="font-size:min(${Math.round(330 / (0.6 * Math.max(2, face(x.c).length)))}px,190px,26vh)">${esc(face(x.c))}</div></div>`;
     return el;
   }
   el.innerHTML = `${deck.base ? '' : `<span class="tag">${esc(deck.name)}</span>`}<span class="stamp ok">✓ 认得</span><span class="stamp no">再练练</span>
@@ -2486,6 +2602,7 @@ function undo(){
   const L = S.log.pop();
   change(L.c, r => ({...r, x:[...r.x, L.t], t:stamp()}));   // remove that one answer
   S.i = Math.max(0, S.i - 1);
+  if (S.mode === 'bl'){ blIntro = false; show('blend'); renderBlend(); return; }
   saveLive();
   show('test'); renderCard();
 }
@@ -2502,7 +2619,7 @@ document.addEventListener('keydown', e => {
 });
 
 /* ---------- SUMMARY ---------- */
-const tiles = (list, cls) => list.map(c => `<div class="tile ${cls}">${esc(c)}</div>`).join('');
+const tiles = (list, cls) => list.map(c => `<div class="tile ${cls}">${esc(face(c))}</div>`).join('');
 const FRIENDS = [['bunny','小兔子','a bunny'],['squirrel','小松鼠','a squirrel'],['bird','小鸟','a little bird'],['bee','小蜜蜂','a bee'],['sheep','小羊','a sheep'],['cat','小猫','a cat'],['dog','小狗','a dog'],['panda','大熊猫','a panda'],['elephant','大象','an elephant'],['giraffe','长颈鹿','a giraffe'],['lion','狮子','a lion'],['tiger','老虎','a tiger'],['monkey','小猴子','a monkey'],['fox','小狐狸','a fox'],['frog','小青蛙','a frog'],['duck','小鸭子','a duck'],['penguin','小企鹅','a penguin'],['turtle','小乌龟','a turtle'],['owl','猫头鹰','an owl'],['horse','小马','a horse'],['cow','奶牛','a cow'],['pig','小猪','a pig'],['deer','小鹿','a deer'],['dolphin','海豚','a dolphin'],['whale','鲸鱼','a whale'],['bear','小熊','a bear'],['goat','山羊','a goat'],['zebra','斑马','a zebra'],['butterfly','蝴蝶','a butterfly'],['ladybird','瓢虫','a ladybird'],['mouse','小老鼠','a mouse'],['goldfish','小金鱼','a goldfish'],['crab','小螃蟹','a crab'],['swallow','小燕子','a swallow']];
 /* two new animals each round; none comes back until all have visited */
 function nextAnimals(){
@@ -2512,7 +2629,7 @@ function nextAnimals(){
   return two.map(id => FRIENDS.find(f => f[0] === id));
 }
 function finish(){
-  clearLive();
+  if (!isPh(S.mode)) clearLive();
   const [big, f] = nextAnimals();
   $('sumAnimal').src = `assets/pics/${big[0]}.webp`; $('friend').src = `assets/pics/${f[0]}.webp`;
   $('friendL').textContent = L(`${big[1]}和${f[1]}来给你加油啦！`, `${big[2][0].toUpperCase() + big[2].slice(1)} and ${f[2]} came to cheer you on!`);
@@ -2520,7 +2637,7 @@ function finish(){
   const okL = S.log.filter(l => l.ok), noL = S.log.filter(l => !l.ok).map(l => l.c);
   const review = okL.filter(l => (R[l.c]?.h || []).some(e => e[0] < l.t)).length, firstTime = okL.length - review;
   const pct = okL.length / S.log.length;
-  $('sumCheer').textContent = S.mode === 'set' && setState() === 'done' ? L('这一组全都学会啦！你一直很认真地练。','You learned the whole set! You kept on practising.') : T('cheer')(S.log.length);
+  $('sumCheer').textContent = S.mode === 'set' && setState() === 'done' ? L('这一组全都学会啦！你一直很认真地练。','You learned the whole set! You kept on practising.') : S.mode === 'bl' ? `{{EN}} sounded out ${S.log.length} word${S.log.length === 1 ? '' : 's'}. You kept on trying!` : S.mode === 'ph' ? `{{EN}} practised ${S.log.length} sound${S.log.length === 1 ? '' : 's'}. You listened so carefully!` : T('cheer')(S.log.length);
   sfx('done', 380); buzz('done');
   $('sumScore').textContent = L(`认得 ${okL.length} / ${S.log.length}`, `Read ${okL.length} / ${S.log.length}`);
   const parts = [];
@@ -2532,8 +2649,8 @@ function finish(){
   $('sumWrong').innerHTML = tiles(noL, 'no') || `<span class="sub">${L('没有！全部认得 🎉','None! They read them all! 🎉')}</span>`;
   $('retryBtn').hidden = !noL.length;
   $('retryBtn').textContent = L(`再看看这 ${noL.length} 张还在学的`, `Try these ${noL.length} not-yet cards again`);
-  $('retryBtn').onclick = () => startSession(shuffle(S.q.filter(x => noL.includes(x.c))), S.mode);
-  $('missFlashBtn').hidden = !noL.length;
+  $('retryBtn').onclick = () => S.mode === 'bl' ? startBlend(S.q.filter(x => noL.includes(x.c))) : startSession(shuffle(S.q.filter(x => noL.includes(x.c))), S.mode);
+  $('missFlashBtn').hidden = !noL.length || isPh(S.mode);
   $('missFlashBtn').textContent = L(`📖 用闪卡复习这 ${noL.length} 张`, `📖 Practise these ${noL.length} with flashcards`);
   $('missFlashBtn').onclick = () => openFlash(shuffle(S.q.filter(x => noL.includes(x.c))), fromPick);
   $('parentRec').open = false;   // scores stay tucked away from the child
